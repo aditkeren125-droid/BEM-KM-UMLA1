@@ -37,7 +37,7 @@ $periodeAktif = setting('periode_aktif', '2026/2027');
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
     <!-- style css -->
-    <link rel="stylesheet" href="<?php echo e($baseurl); ?>/style.css?v=2" />
+    <link rel="stylesheet" href="<?php echo e($baseurl); ?>/style.css?v=3" />
 </head>
 <body>
 

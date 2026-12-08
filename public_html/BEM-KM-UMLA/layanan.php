@@ -181,37 +181,50 @@ FORMULIR ASPIRASI
                     <span><strong>Kirim sebagai anonim.</strong> Nama, NIM, email, dan nomor HP tidak akan disimpan. Anda tetap bisa memantau lewat kode tiket.</span>
                 </label>
 
-                <div id="identitas">
-                    <div class="field-grid">
+                <section id="identitas" class="form-section" aria-labelledby="identitas-title">
+                    <div class="form-section-heading">
+                        <h3 id="identitas-title">Informasi pelapor</h3>
+                        <p>Data ini membantu kami menindaklanjuti laporan. Hanya nama yang wajib diisi.</p>
+                    </div>
+                    <div class="field-grid field-grid-identity">
                         <label class="field"><span>Nama lengkap *</span>
-                            <input type="text" name="nama" maxlength="100" value="<?php echo e($old['nama']); ?>"></label>
+                            <input type="text" name="nama" maxlength="100" autocomplete="name" value="<?php echo e($old['nama']); ?>"></label>
                         <label class="field"><span>NIM</span>
-                            <input type="text" name="nim" maxlength="30" value="<?php echo e($old['nim']); ?>"></label>
+                            <input type="text" name="nim" maxlength="30" autocomplete="off" value="<?php echo e($old['nim']); ?>"></label>
                         <label class="field"><span>Program studi</span>
                             <input type="text" name="prodi" maxlength="100" value="<?php echo e($old['prodi']); ?>"></label>
                         <label class="field"><span>Email (opsional)</span>
-                            <input type="email" name="email" maxlength="150" value="<?php echo e($old['email']); ?>"></label>
+                            <input type="email" name="email" maxlength="150" autocomplete="email" value="<?php echo e($old['email']); ?>"></label>
                         <label class="field"><span>No. HP / WhatsApp (opsional)</span>
-                            <input type="text" name="no_hp" maxlength="30" value="<?php echo e($old['no_hp']); ?>"></label>
+                            <input type="tel" name="no_hp" maxlength="30" autocomplete="tel" value="<?php echo e($old['no_hp']); ?>"></label>
                     </div>
+                </section>
+
+                <section class="form-section" aria-labelledby="aspirasi-detail-title">
+                    <div class="form-section-heading">
+                        <h3 id="aspirasi-detail-title">Ceritakan aspirasi</h3>
+                        <p>Jelaskan masalah dan harapan Anda dengan singkat dan jelas.</p>
+                    </div>
+                    <div class="field-grid field-grid-report">
+                        <label class="field"><span>Kategori *</span>
+                            <select name="kategori" required>
+                                <option value="">Pilih kategori</option>
+                                <?php foreach ($kategoriList as $k => $label): ?>
+                                    <option value="<?php echo e($k); ?>" <?php echo $old['kategori'] === $k ? 'selected' : ''; ?>><?php echo e($label); ?></option>
+                                <?php endforeach; ?>
+                            </select></label>
+                        <label class="field"><span>Judul singkat *</span>
+                            <input type="text" name="judul" minlength="5" maxlength="200" required value="<?php echo e($old['judul']); ?>"></label>
+                    </div>
+
+                    <label class="field"><span>Isi aspirasi * <small>20–3000 karakter</small></span>
+                        <textarea name="isi" rows="7" minlength="20" maxlength="3000" required><?php echo e($old['isi']); ?></textarea></label>
+                </section>
+
+                <div class="form-submit">
+                    <p>Setelah dikirim, Anda akan menerima kode tiket untuk memantau tindak lanjut.</p>
+                    <button type="submit" class="btn btn-dark">Kirim aspirasi <span>↗</span></button>
                 </div>
-
-                <div class="field-grid">
-                    <label class="field"><span>Kategori *</span>
-                        <select name="kategori" required>
-                            <option value="">Pilih kategori</option>
-                            <?php foreach ($kategoriList as $k => $label): ?>
-                                <option value="<?php echo e($k); ?>" <?php echo $old['kategori'] === $k ? 'selected' : ''; ?>><?php echo e($label); ?></option>
-                            <?php endforeach; ?>
-                        </select></label>
-                    <label class="field"><span>Judul singkat *</span>
-                        <input type="text" name="judul" minlength="5" maxlength="200" required value="<?php echo e($old['judul']); ?>"></label>
-                </div>
-
-                <label class="field"><span>Isi aspirasi * <small>(20 - 3000 karakter)</small></span>
-                    <textarea name="isi" rows="7" minlength="20" maxlength="3000" required><?php echo e($old['isi']); ?></textarea></label>
-
-                <button type="submit" class="btn btn-dark">Kirim aspirasi <span>↗</span></button>
             </form>
 
             <script>

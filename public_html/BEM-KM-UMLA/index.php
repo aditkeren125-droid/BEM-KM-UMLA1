@@ -162,6 +162,36 @@ KABINET SATU ARAH
 </section>
 
 <!-- ==========================================
+BERITA UTAMA (artikel terbaru, tepat di bawah Kabinet Satu Arah)
+========================================== -->
+<?php
+$utama = (!empty($posts[0]) && $posts[0]['slug'] !== '#') ? $posts[0] : null;
+if ($utama):
+    $utama_url = $baseurl . '/detail_berita.php?slug=' . urlencode($utama['slug']);
+?>
+<section class="section berita-utama">
+    <div class="container">
+        <p class="eyebrow">BERITA UTAMA</p>
+        <article class="utama-card">
+            <?php if (!empty($utama['gambar'])): ?>
+                <a class="utama-img" href="<?php echo e($utama_url); ?>">
+                    <img src="<?php echo e($baseurl); ?>/uploads/<?php echo e($utama['gambar']); ?>" alt="<?php echo e($utama['judul']); ?>">
+                </a>
+            <?php endif; ?>
+            <div class="utama-body">
+                <div class="news-meta">
+                    <?php echo e(format_tanggal_id($utama['published_at'])); ?> · <?php echo e($utama['username'] ?: 'BEM-KM-UMLA'); ?>
+                </div>
+                <h2><a href="<?php echo e($utama_url); ?>"><?php echo e($utama['judul']); ?></a></h2>
+                <p><?php echo e($utama['excerpt']); ?></p>
+                <a class="btn btn-dark" href="<?php echo e($utama_url); ?>">Baca selengkapnya <span>↗</span></a>
+            </div>
+        </article>
+    </div>
+</section>
+<?php endif; ?>
+
+<!-- ==========================================
 STRUKTUR KABINET
 ========================================== -->
 <section class="section section-muted">

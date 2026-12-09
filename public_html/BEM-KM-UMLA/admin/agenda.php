@@ -1,7 +1,7 @@
 <?php
-// admin/agenda.php -- kelola agenda / kegiatan (admin & editor)
+// admin/agenda.php -- kelola agenda / kegiatan (admin)
 require_once '_lib.php';
-$me = admin_gate(['admin', 'editor']);
+$me = admin_gate(['admin']);
 
 $errors = [];
 $edit   = null;
@@ -15,7 +15,8 @@ $form = [
     'judul' => $edit['judul'] ?? '', 'jenis' => $edit['jenis'] ?? 'Kegiatan',
     'tanggal_mulai' => $edit['tanggal_mulai'] ?? '', 'tanggal_selesai' => $edit['tanggal_selesai'] ?? '',
     'waktu' => $edit['waktu'] ?? '', 'lokasi' => $edit['lokasi'] ?? '',
-    'deskripsi' => $edit['deskripsi'] ?? '', 'status' => $edit['status'] ?? 'tayang',
+    'deskripsi' => $edit['deskripsi'] ?? '', 'tujuan' => $edit['tujuan'] ?? '',
+    'status' => $edit['status'] ?? 'tayang',
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -29,26 +30,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $row = db_one("SELECT judul, poster FROM bem_agenda WHERE id_agenda = ?", [$hid]);
         if ($row) {
             $stmt = $conn->prepare("DELETE FROM bem_agenda WHERE id_agenda = ?");
-            $stmt->bind_param('i', $hid);
-            $stmt->execute();
-            hapus_upload($row['poster']);
-            catat_log('hapus_agenda', 'agenda', $hid, $row['judul']);
-            flash_set('success', 'Agenda dihapus.');
+            if ($stmt && $stmt->bind_param('i', $hid) && $stmt->execute()) {
+                hapus_upload($row['poster']);
+                catat_log('hapus_agenda', 'agenda', $hid, $row['judul']);
+                flash_set('success', 'Agenda dihapus.');
+            } else {
+                flash_set('danger', 'Agenda gagal dihapus. Silakan coba lagi.');
+            }
+        } else {
+            flash_set('warning', 'Agenda tidak ditemukan.');
         }
         header('Location: agenda.php');
         exit;
 
     } elseif ($aksi === 'simpan') {
         $sid = (int) ($_POST['id_agenda'] ?? 0);
-        foreach (['judul', 'jenis', 'tanggal_mulai', 'tanggal_selesai', 'waktu', 'lokasi', 'deskripsi'] as $k) {
+        foreach (['judul', 'jenis', 'tanggal_mulai', 'tanggal_selesai', 'waktu', 'lokasi', 'deskripsi', 'tujuan'] as $k) {
             $form[$k] = trim((string) ($_POST[$k] ?? ''));
         }
         $form['status'] = (($_POST['status'] ?? '') === 'draft') ? 'draft' : 'tayang';
 
-        $tglOk = function ($t) { return (bool) preg_match('/^\d{4}-\d{2}-\d{2}$/', $t); };
+        $tglOk = function ($t) {
+            $date = DateTime::createFromFormat('!Y-m-d', $t);
+            return $date && $date->format('Y-m-d') === $t;
+        };
 
         if ($form['judul'] === '' || teks_panjang($form['judul']) > 200) {
             $errors[] = 'Judul wajib diisi (maksimal 200 karakter).';
+        }
+        if ($form['jenis'] === '' || teks_panjang($form['jenis']) > 40) {
+            $errors[] = 'Kategori wajib diisi (maksimal 40 karakter).';
         }
         if (!$tglOk($form['tanggal_mulai'])) {
             $errors[] = 'Tanggal mulai wajib diisi.';
@@ -56,8 +67,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($form['tanggal_selesai'] !== '' && (!$tglOk($form['tanggal_selesai']) || $form['tanggal_selesai'] < $form['tanggal_mulai'])) {
             $errors[] = 'Tanggal selesai tidak boleh sebelum tanggal mulai.';
         }
-        if ($form['jenis'] === '') {
-            $form['jenis'] = 'Kegiatan';
+        if (teks_panjang($form['waktu']) > 60 || teks_panjang($form['lokasi']) > 200) {
+            $errors[] = 'Waktu maksimal 60 karakter dan lokasi maksimal 200 karakter.';
         }
 
         $up = upload_gambar('poster', 'agenda');
@@ -74,38 +85,75 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($sid > 0) {
                 $lama = db_one("SELECT poster FROM bem_agenda WHERE id_agenda = ?", [$sid]);
                 $poster = $up['file'] !== '' ? $up['file'] : ($lama['poster'] ?? null);
-                $stmt = $conn->prepare(
-                    "UPDATE bem_agenda SET judul=?, jenis=?, tanggal_mulai=?, tanggal_selesai=?, waktu=?, lokasi=?, deskripsi=?, poster=?, status=? WHERE id_agenda=?"
-                );
-                $stmt->bind_param('sssssssssi', $form['judul'], $jenis, $form['tanggal_mulai'], $selesai, $waktu, $lokasi,
-                    $form['deskripsi'], $poster, $form['status'], $sid);
-                $stmt->execute();
-                if ($up['file'] !== '' && !empty($lama['poster'])) {
-                    hapus_upload($lama['poster']);
+                $stmt = $lama ? $conn->prepare(
+                    "UPDATE bem_agenda SET judul=?, jenis=?, tanggal_mulai=?, tanggal_selesai=?, waktu=?, lokasi=?, deskripsi=?, tujuan=?, poster=?, status=? WHERE id_agenda=?"
+                ) : false;
+                $saved = $stmt && $stmt->bind_param('ssssssssssi', $form['judul'], $jenis, $form['tanggal_mulai'], $selesai, $waktu, $lokasi,
+                    $form['deskripsi'], $form['tujuan'], $poster, $form['status'], $sid) && $stmt->execute();
+                if ($saved) {
+                    if ($up['file'] !== '' && !empty($lama['poster'])) {
+                        hapus_upload($lama['poster']);
+                    }
+                    catat_log('ubah_agenda', 'agenda', $sid, $form['judul']);
+                    flash_set('success', 'Agenda diperbarui.');
+                } else {
+                    if ($up['file'] !== '') {
+                        hapus_upload($up['file']);
+                    }
+                    $errors[] = 'Agenda gagal diperbarui. Periksa skema database dan coba lagi.';
                 }
-                catat_log('ubah_agenda', 'agenda', $sid, $form['judul']);
-                flash_set('success', 'Agenda diperbarui.');
             } else {
                 $poster = $up['file'] !== '' ? $up['file'] : null;
                 $stmt = $conn->prepare(
-                    "INSERT INTO bem_agenda (judul, jenis, tanggal_mulai, tanggal_selesai, waktu, lokasi, deskripsi, poster, status)
-                     VALUES (?,?,?,?,?,?,?,?,?)"
+                    "INSERT INTO bem_agenda (judul, jenis, tanggal_mulai, tanggal_selesai, waktu, lokasi, deskripsi, tujuan, poster, status)
+                     VALUES (?,?,?,?,?,?,?,?,?,?)"
                 );
-                $stmt->bind_param('sssssssss', $form['judul'], $jenis, $form['tanggal_mulai'], $selesai, $waktu, $lokasi,
-                    $form['deskripsi'], $poster, $form['status']);
-                $stmt->execute();
-                catat_log('tambah_agenda', 'agenda', (int) $conn->insert_id, $form['judul']);
-                flash_set('success', 'Agenda ditambahkan.');
+                $saved = $stmt && $stmt->bind_param('ssssssssss', $form['judul'], $jenis, $form['tanggal_mulai'], $selesai, $waktu, $lokasi,
+                    $form['deskripsi'], $form['tujuan'], $poster, $form['status']) && $stmt->execute();
+                if ($saved) {
+                    catat_log('tambah_agenda', 'agenda', (int) $conn->insert_id, $form['judul']);
+                    flash_set('success', 'Agenda ditambahkan.');
+                } else {
+                    if ($up['file'] !== '') {
+                        hapus_upload($up['file']);
+                    }
+                    $errors[] = 'Agenda gagal disimpan. Periksa skema database dan coba lagi.';
+                }
             }
-            header('Location: agenda.php');
-            exit;
+            if (!$errors) {
+                header('Location: agenda.php');
+                exit;
+            }
         } elseif ($up['file'] !== '') {
             hapus_upload($up['file']); // validasi lain gagal, jangan tinggalkan file yatim
         }
     }
 }
 
-$daftar = db_all("SELECT * FROM bem_agenda ORDER BY tanggal_mulai DESC, id_agenda DESC LIMIT 200");
+$kataKunciInput = $_GET['q'] ?? '';
+$jenisInput = $_GET['jenis'] ?? '';
+$kataKunci = is_string($kataKunciInput) ? trim($kataKunciInput) : '';
+$filterJenis = is_string($jenisInput) ? trim($jenisInput) : '';
+$where = ['1=1'];
+$params = [];
+if ($kataKunci !== '') {
+    $like = '%' . addcslashes($kataKunci, '%_\\') . '%';
+    $where[] = '(judul LIKE ? OR lokasi LIKE ? OR deskripsi LIKE ?)';
+    array_push($params, $like, $like, $like);
+}
+if ($filterJenis !== '') {
+    $where[] = 'jenis = ?';
+    $params[] = $filterJenis;
+}
+$whereSql = implode(' AND ', $where);
+$perHalaman = 20;
+$halaman = halaman_aktif();
+$jumlah = db_one("SELECT COUNT(*) AS jumlah FROM bem_agenda WHERE $whereSql", $params);
+$totalAgenda = (int) ($jumlah['jumlah'] ?? 0);
+$halaman = min($halaman, max(1, (int) ceil($totalAgenda / $perHalaman)));
+$offset = ($halaman - 1) * $perHalaman;
+$daftar = db_all("SELECT * FROM bem_agenda WHERE $whereSql ORDER BY tanggal_mulai DESC, id_agenda DESC LIMIT $perHalaman OFFSET $offset", $params);
+$jenisAgenda = db_all("SELECT DISTINCT jenis FROM bem_agenda ORDER BY jenis ASC");
 $hariIni = date('Y-m-d');
 
 $active_page = 'agenda';
@@ -129,6 +177,24 @@ include 'header.php';
         <div class="col-lg-7">
             <div class="card">
                 <div class="card-body">
+                    <form method="get" class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label small" for="agenda-search">Cari kegiatan</label>
+                            <input id="agenda-search" type="search" name="q" class="form-control form-control-sm" value="<?php echo e($kataKunci); ?>" placeholder="Nama, lokasi, atau deskripsi">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small" for="agenda-filter-type">Kategori</label>
+                            <select id="agenda-filter-type" name="jenis" class="form-select form-select-sm">
+                                <option value="">Semua kategori</option>
+                                <?php foreach ($jenisAgenda as $jenis): ?>
+                                    <option value="<?php echo e($jenis['jenis']); ?>" <?php echo $filterJenis === $jenis['jenis'] ? 'selected' : ''; ?>><?php echo e($jenis['jenis']); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button class="btn btn-sm btn-outline-primary w-100" type="submit">Cari</button>
+                        </div>
+                    </form>
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0">
                             <thead><tr><th>Tanggal</th><th>Kegiatan</th><th>Status</th><th></th></tr></thead>
@@ -165,6 +231,10 @@ include 'header.php';
                             </tbody>
                         </table>
                     </div>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <span class="small text-muted"><?php echo $totalAgenda; ?> kegiatan</span>
+                        <?php echo paginasi($totalAgenda, $perHalaman, $halaman); ?>
+                    </div>
                 </div>
             </div>
         </div>
@@ -181,8 +251,8 @@ include 'header.php';
                         <input type="text" name="judul" class="form-control form-control-sm" maxlength="200" required value="<?php echo e($form['judul']); ?>">
                     </div>
                     <div class="mb-2">
-                        <label class="form-label small">Jenis</label>
-                        <input type="text" name="jenis" list="jenisAgenda" class="form-control form-control-sm" maxlength="40" value="<?php echo e($form['jenis']); ?>">
+                        <label class="form-label small">Kategori *</label>
+                        <input type="text" name="jenis" list="jenisAgenda" class="form-control form-control-sm" maxlength="40" required value="<?php echo e($form['jenis']); ?>">
                         <datalist id="jenisAgenda"><option value="Advokasi"><option value="Pengembangan"><option value="Pergerakan"><option value="Kegiatan"></datalist>
                     </div>
                     <div class="row g-2 mb-2">
@@ -208,6 +278,10 @@ include 'header.php';
                     <div class="mb-2">
                         <label class="form-label small">Deskripsi</label>
                         <textarea name="deskripsi" rows="4" class="form-control form-control-sm"><?php echo e($form['deskripsi']); ?></textarea>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small">Tujuan kegiatan</label>
+                        <textarea name="tujuan" rows="3" class="form-control form-control-sm"><?php echo e($form['tujuan']); ?></textarea>
                     </div>
                     <div class="mb-2">
                         <label class="form-label small">Poster (JPG/PNG/WEBP, maks 2 MB)</label>

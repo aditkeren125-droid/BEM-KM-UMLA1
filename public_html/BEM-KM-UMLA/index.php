@@ -49,13 +49,13 @@ if (!$posts) {
 // AGENDA: 3 agenda terdekat (atau 3 terbaru bila belum ada yang mendatang)
 // ==========================================
 $agendaRows = db_all(
-    "SELECT judul, jenis, tanggal_mulai FROM bem_agenda
+    "SELECT id_agenda, judul, jenis, tanggal_mulai FROM bem_agenda
      WHERE status = 'tayang' AND COALESCE(tanggal_selesai, tanggal_mulai) >= CURDATE()
      ORDER BY tanggal_mulai ASC LIMIT 3"
 );
 if (!$agendaRows) {
     $agendaRows = db_all(
-        "SELECT judul, jenis, tanggal_mulai FROM bem_agenda WHERE status = 'tayang'
+        "SELECT id_agenda, judul, jenis, tanggal_mulai FROM bem_agenda WHERE status = 'tayang'
          ORDER BY tanggal_mulai DESC LIMIT 3"
     );
 }
@@ -67,6 +67,7 @@ foreach ($agendaRows as $r) {
         'month' => bulan_singkat((int) date('n', $t)),
         'title' => $r['judul'],
         'type'  => $r['jenis'],
+        'id'    => (int) $r['id_agenda'],
     ];
 }
 
@@ -285,7 +286,7 @@ KALENDER KEGIATAN
 
         <div class="agenda-list">
             <?php foreach ($agenda as $a): ?>
-                <div class="agenda-item">
+                <a class="agenda-item" href="<?php echo e($baseurl); ?>/detail_kegiatan.php?id=<?php echo (int) $a['id']; ?>">
                     <div class="agenda-date">
                         <strong><?php echo e($a['date']); ?></strong>
                         <span><?php echo e($a['month']); ?></span>
@@ -295,8 +296,11 @@ KALENDER KEGIATAN
                         <h3><?php echo e($a['title']); ?></h3>
                     </div>
                     <span class="agenda-arrow">↗</span>
-                </div>
+                </a>
             <?php endforeach; ?>
+            <?php if (!$agenda): ?>
+                <p class="empty-note">Belum ada agenda kegiatan yang dapat ditampilkan.</p>
+            <?php endif; ?>
         </div>
     </div>
 </section>

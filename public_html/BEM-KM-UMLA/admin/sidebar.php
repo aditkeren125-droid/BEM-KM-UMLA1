@@ -81,9 +81,11 @@ function isActive($page) {
         <i class="bi bi-megaphone"></i> <span>Aspirasi Mahasiswa</span>
         <?php if ($jmlAspBaru > 0): ?><span class="badge bg-danger ms-auto"><?= $jmlAspBaru; ?></span><?php endif; ?>
       </a>
-      <a href="<?php echo $baseurl; ?>/admin/agenda.php" class="nav-link <?= isActive('agenda'); ?>">
-        <i class="bi bi-calendar-event"></i> <span>Agenda Kegiatan</span>
-      </a>
+      <?php if ($role_lower === 'admin'): ?>
+        <a href="<?php echo $baseurl; ?>/admin/agenda.php" class="nav-link <?= isActive('agenda'); ?>">
+          <i class="bi bi-calendar-event"></i> <span>Agenda Kegiatan</span>
+        </a>
+      <?php endif; ?>
     <?php endif; ?>
 
     <?php if ($role_lower === 'admin'): ?>

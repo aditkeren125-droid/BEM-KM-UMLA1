@@ -97,6 +97,23 @@ CREATE TABLE IF NOT EXISTS bem_post_statistik (
     FOREIGN KEY(id_post) REFERENCES bem_post(id_post) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS bem_agenda (
+    id_agenda INT AUTO_INCREMENT PRIMARY KEY,
+    judul VARCHAR(200) NOT NULL,
+    jenis VARCHAR(40) NOT NULL DEFAULT 'Kegiatan',
+    tanggal_mulai DATE NOT NULL,
+    tanggal_selesai DATE NULL,
+    waktu VARCHAR(60) NULL,
+    lokasi VARCHAR(200) NULL,
+    deskripsi TEXT NULL,
+    tujuan TEXT NULL,
+    poster VARCHAR(255) NULL,
+    status ENUM('draft','tayang') NOT NULL DEFAULT 'tayang',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_agenda_status_tanggal (status, tanggal_mulai),
+    INDEX idx_agenda_jenis (jenis)
+);
 
 INSERT IGNORE INTO bem_role (id_role, nama_role) VALUES
     (1, 'admin'),

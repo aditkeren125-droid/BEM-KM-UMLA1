@@ -13,6 +13,8 @@ Portal utama BEM-KM-UMLA (Universitas Muhammadiyah Lamongan) yang diadaptasi dar
 ## Fitur yang sudah tersedia
 
 - Beranda dengan hero, nilai gerakan, struktur kabinet, layanan mahasiswa, agenda, artikel terbaru, dan FAQ.
+- Kalender kegiatan publik dengan navigasi bulan, filter kategori, dan halaman detail agenda.
+- Pengelolaan agenda (CRUD, pencarian, filter, dan unggah poster) khusus Admin.
 - Halaman Tentang Kami, Kegiatan, Layanan Mahasiswa, dan Kontak.
 - CMS berita dan dashboard admin lama tetap dipertahankan di `/admin/`, dengan branding yang sudah disesuaikan.
 - Kategori, tag, media, komentar, statistik views, artikel draft/pending/published.
@@ -48,11 +50,11 @@ Jika shared hosting tidak mendukung environment variable, ubah nilai default di 
 
 ## Catatan implementasi
 
-Data struktur kabinet, agenda, dan FAQ pada beranda saat ini berupa konten awal yang mudah diganti di file PHP. Konten artikel memakai tabel CMS yang sama dengan proyek awal. Tahap berikutnya dapat menambahkan tabel khusus `events`, `services`, `organization_members`, dan `aspiration_reports` bila ingin seluruh fitur BEM dikelola dari dashboard.
+Agenda kegiatan disimpan pada tabel `bem_agenda` dan dikelola melalui menu Admin > Agenda Kegiatan. Untuk database lama yang sudah memiliki tabel tersebut, jalankan `database/migrations/2026_12_09_agenda_tujuan.sql` satu kali untuk menambahkan kolom tujuan. Struktur kabinet dan FAQ tetap mengikuti tabel CMS yang tersedia.
 
 ## Validasi
 
-Runtime PHP tidak tersedia di sandbox ini, sehingga lint dan koneksi MySQL perlu dijalankan kembali pada server yang memiliki PHP dan database. Sebelum produksi, uji login admin, upload media, pembuatan artikel, komentar, dan seluruh tautan navigasi.
+Jalankan lint PHP dan uji koneksi MySQL pada server. Sebelum produksi, uji login Admin, CRUD agenda, unggah poster, filter kalender, dan tautan detail kegiatan.
 
 ## Standar penulisan kode
 

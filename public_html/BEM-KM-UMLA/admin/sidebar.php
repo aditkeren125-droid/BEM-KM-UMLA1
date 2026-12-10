@@ -33,7 +33,7 @@ function isActive($page) {
   <div class="logo sticky-top bg-dark">
     <span>⚡ BEM-KM-UMLA </span>
     <button class="collapse-btn" onclick="toggleSidebar()" title="Toggle Sidebar">
-      <i class="bi bi-circle" id="sidebarToggleIcon" aria-hidden="true"></i>
+      <span id="sidebarToggleLabel">Ciutkan</span>
     </button>
   </div>
   <nav>

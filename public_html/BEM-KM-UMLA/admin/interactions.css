@@ -1,5 +1,5 @@
 .btn:not(.btn-link):not(.btn-close) {
-    border-color: currentColor !important;
+    border-color: transparent !important;
     background-color: transparent !important;
     transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }

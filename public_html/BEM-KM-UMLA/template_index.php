@@ -58,16 +58,8 @@
         a:hover {
             color: var(--bs-link-hover-color);
         }
-        .minimal-mark {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            border: 1px solid currentColor;
-            border-radius: 50%;
-            vertical-align: middle;
-        }
         .btn:not(.btn-link):not(.btn-close) {
-            border-color: currentColor;
+            border-color: transparent;
             background: transparent !important;
             color: var(--bs-body-color);
             transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
@@ -770,7 +762,7 @@
                         <h5 class="fw-bold" style="font-size:18px; color:#222;">
                             <i class="fas fa-newspaper me-2" style="color:var(--bs-primary);"></i> Berita Terbaru
                         </h5>
-                        <a href="#" class="text-muted" style="font-size:13px;">Lihat Semua <span class="minimal-mark ms-1" aria-hidden="true"></span></a>
+                        <a href="#" class="text-muted" style="font-size:13px;">Lihat Semua</a>
                     </div>
 
                     <!-- Post List -->
@@ -907,13 +899,13 @@
                     <!-- Pagination -->
                     <nav aria-label="Page navigation" class="mt-3">
                         <ul class="pagination pagination-custom justify-content-center">
-                            <li class="page-item disabled"><a class="page-link" href="#" aria-label="Halaman sebelumnya"><span class="minimal-mark" aria-hidden="true"></span></a></li>
+                            <li class="page-item disabled"><a class="page-link" href="#" aria-label="Halaman sebelumnya">Sebelumnya</a></li>
                             <li class="page-item active"><a class="page-link" href="#">1</a></li>
                             <li class="page-item"><a class="page-link" href="#">2</a></li>
                             <li class="page-item"><a class="page-link" href="#">3</a></li>
                             <li class="page-item"><a class="page-link" href="#">4</a></li>
                             <li class="page-item"><a class="page-link" href="#">5</a></li>
-                            <li class="page-item"><a class="page-link" href="#" aria-label="Halaman berikutnya"><span class="minimal-mark" aria-hidden="true"></span></a></li>
+                            <li class="page-item"><a class="page-link" href="#" aria-label="Halaman berikutnya">Berikutnya</a></li>
                         </ul>
                     </nav>
 

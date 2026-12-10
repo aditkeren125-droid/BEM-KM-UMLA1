@@ -148,7 +148,7 @@ if (!function_exists('formatTanggalIndo')) {
                 <nav aria-label="Page navigation" class="mt-3">
                     <ul class="pagination pagination-custom justify-content-center">
                         <li class="page-item <?php echo $halaman <= 1 ? 'disabled' : ''; ?>">
-                            <a class="page-link" href="?q=<?php echo urlencode($keyword); ?>&page=<?php echo max(1, $halaman - 1); ?>" aria-label="Halaman sebelumnya"><span class="arrow-icon" aria-hidden="true"></span></a>
+                            <a class="page-link" href="?q=<?php echo urlencode($keyword); ?>&page=<?php echo max(1, $halaman - 1); ?>" aria-label="Halaman sebelumnya">Sebelumnya</a>
                         </li>
                         <?php for ($i = 1; $i <= $totalHalaman; $i++): ?>
                             <li class="page-item <?php echo $i === $halaman ? 'active' : ''; ?>">
@@ -156,7 +156,7 @@ if (!function_exists('formatTanggalIndo')) {
                             </li>
                         <?php endfor; ?>
                         <li class="page-item <?php echo $halaman >= $totalHalaman ? 'disabled' : ''; ?>">
-                            <a class="page-link" href="?q=<?php echo urlencode($keyword); ?>&page=<?php echo min($totalHalaman, $halaman + 1); ?>" aria-label="Halaman berikutnya"><span class="arrow-icon" aria-hidden="true"></span></a>
+                            <a class="page-link" href="?q=<?php echo urlencode($keyword); ?>&page=<?php echo min($totalHalaman, $halaman + 1); ?>" aria-label="Halaman berikutnya">Berikutnya</a>
                         </li>
                     </ul>
                 </nav>

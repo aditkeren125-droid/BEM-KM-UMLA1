@@ -50,11 +50,11 @@ $periodeAktif = setting('periode_aktif', '2026/2027');
                 <span><?php echo e($pengumuman['teks']); ?></span>
                 <?php $tautanP = tautan_aman($pengumuman['tautan']); ?>
                 <?php if ($tautanP !== ''): ?>
-                    <a href="<?php echo e($tautanP); ?>"><?php echo e($pengumuman['label_tautan'] ?: 'Selengkapnya'); ?> <span class="arrow-icon" aria-hidden="true"></span></a>
+                    <a href="<?php echo e($tautanP); ?>"><?php echo e($pengumuman['label_tautan'] ?: 'Selengkapnya'); ?></a>
                 <?php endif; ?>
             <?php else: ?>
                 <span><b><?php echo e(strtoupper($namaKabinet)); ?></b> · BEM-KM-UMLA <?php echo e($periodeAktif); ?></span>
-                <a href="<?php echo e($baseurl); ?>/kontak.php">Hubungi kami <span class="arrow-icon" aria-hidden="true"></span></a>
+                <a href="<?php echo e($baseurl); ?>/kontak.php">Hubungi kami</a>
             <?php endif; ?>
         </div>
     </div>
@@ -80,7 +80,7 @@ $periodeAktif = setting('periode_aktif', '2026/2027');
                 <a class="<?php echo $active_page === 'kegiatan' ? 'active' : ''; ?>" href="<?php echo e($baseurl); ?>/kegiatan.php">Kegiatan</a>
                 <a class="<?php echo $active_page === 'layanan' ? 'active' : ''; ?>" href="<?php echo e($baseurl); ?>/layanan.php">Layanan Mahasiswa</a>
                 <a class="<?php echo $active_page === 'artikel' ? 'active' : ''; ?>" href="<?php echo e($baseurl); ?>/kategori.php?slug=artikel">Artikel &amp; Opini</a>
-                <a class="nav-cta" href="<?php echo e($baseurl); ?>/layanan.php#aspirasi">Sampaikan Aspirasi <span class="arrow-icon" aria-hidden="true"></span></a>
+                <a class="nav-cta" href="<?php echo e($baseurl); ?>/layanan.php#aspirasi">Sampaikan Aspirasi</a>
             </nav>
         </div>
     </header>

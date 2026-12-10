@@ -323,9 +323,7 @@ include 'header.php';
                                             </td>
                                             <td>
                                                 <a href="<?php echo $baseurl; ?>/detail_berita.php?slug=<?php echo urlencode($art['slug']); ?>"
-                                                   target="_blank" class="btn btn-sm btn-outline-secondary" aria-label="Buka artikel">
-                                                    <i class="bi bi-circle" aria-hidden="true"></i>
-                                                </a>
+                                                   target="_blank" class="btn btn-sm btn-outline-secondary">Buka</a>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>

@@ -117,11 +117,10 @@ $emailL = setting('email_kontak', 'bemkm@umla.ac.id');
 <section class="section">
     <div class="container service-grid">
         <div class="service-card service-main">
-            <span class="service-icon arrow-icon" aria-hidden="true"></span>
             <span class="service-kicker">ADVOKASI</span>
             <h3>Lapor Aspirasi</h3>
             <p>Formulir digital untuk laporan UKT, fasilitas kampus, akademik, kemahasiswaan, dan isu lain yang perlu dikawal.</p>
-            <a class="btn btn-dark" href="#form-aspirasi">Isi formulir <span class="arrow-icon" aria-hidden="true"></span></a>
+            <a class="btn btn-dark" href="#form-aspirasi">Isi formulir</a>
         </div>
 
         <div id="volunteer" class="service-card">
@@ -129,7 +128,7 @@ $emailL = setting('email_kontak', 'bemkm@umla.ac.id');
             <span class="service-kicker">KONTRIBUSI</span>
             <h3>Volunteer</h3>
             <p>Daftarkan diri untuk terlibat dalam aksi sosial, kepanitiaan, dan program pemberdayaan.</p>
-            <a class="arrow-link" href="mailto:<?php echo e($emailL); ?>?subject=Pendaftaran%20Volunteer">Daftar volunteer <span class="arrow-icon" aria-hidden="true"></span></a>
+            <a class="text-action" href="mailto:<?php echo e($emailL); ?>?subject=Pendaftaran%20Volunteer">Daftar volunteer</a>
         </div>
 
         <div id="kolaborasi" class="service-card">
@@ -137,7 +136,7 @@ $emailL = setting('email_kontak', 'bemkm@umla.ac.id');
             <span class="service-kicker">KOLABORASI</span>
             <h3>Ruang Kolaborasi</h3>
             <p>Ormawa dan komunitas dapat mengajukan gagasan program bersama BEM-KM-UMLA.</p>
-            <a class="arrow-link" href="mailto:<?php echo e($emailL); ?>?subject=Pengajuan%20Kolaborasi">Ajukan kolaborasi <span class="arrow-icon" aria-hidden="true"></span></a>
+            <a class="text-action" href="mailto:<?php echo e($emailL); ?>?subject=Pengajuan%20Kolaborasi">Ajukan kolaborasi</a>
         </div>
     </div>
 </section>
@@ -154,7 +153,7 @@ FORMULIR ASPIRASI
             </div>
             <p class="heading-aside">
                 Setiap laporan mendapat kode tiket untuk memantau tindak lanjutnya.
-                <a class="arrow-link" href="aspirasi_cek.php">Sudah punya kode? Cek status <span class="arrow-icon" aria-hidden="true"></span></a>
+                <a class="text-action" href="aspirasi_cek.php">Sudah punya kode? Cek status</a>
             </p>
         </div>
 
@@ -223,7 +222,7 @@ FORMULIR ASPIRASI
 
                 <div class="form-submit">
                     <p>Setelah dikirim, Anda akan menerima kode tiket untuk memantau tindak lanjut.</p>
-                    <button type="submit" class="btn btn-dark">Kirim aspirasi <span class="arrow-icon" aria-hidden="true"></span></button>
+                    <button type="submit" class="btn btn-dark">Kirim aspirasi</button>
                 </div>
             </form>
 

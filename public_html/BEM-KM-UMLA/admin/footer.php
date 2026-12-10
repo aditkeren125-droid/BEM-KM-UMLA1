@@ -15,19 +15,16 @@
     const sidebar = document.getElementById('sidebar');
     const mainWrapper = document.getElementById('mainWrapper');
     const footerBar = document.getElementById('footerBar');
-    const icon = document.getElementById('sidebarToggleIcon');
+    const label = document.getElementById('sidebarToggleLabel');
     
     sidebar.classList.toggle('collapsed');
     mainWrapper.classList.toggle('expanded');
     footerBar.classList.toggle('expanded');
     
-    // Toggle the visual state
     if (sidebar.classList.contains('collapsed')) {
-      icon.classList.remove('bi-circle');
-      icon.classList.add('bi-circle-fill');
+      label.textContent = 'Buka';
     } else {
-      icon.classList.remove('bi-circle-fill');
-      icon.classList.add('bi-circle');
+      label.textContent = 'Ciutkan';
     }
   }
 </script>

@@ -70,7 +70,7 @@ $katLabel    = aspirasi_kategori();
         <form method="GET" action="aspirasi_cek.php" class="ticket-form">
             <label class="field"><span>Kode tiket</span>
                 <input type="text" name="kode" placeholder="ASP-2603-AB12CD" maxlength="20" required value="<?php echo e($kode); ?>"></label>
-            <button type="submit" class="btn btn-dark">Cek status <span class="arrow-icon" aria-hidden="true"></span></button>
+            <button type="submit" class="btn btn-dark">Cek status</button>
         </form>
 
         <?php if ($pesan): ?>

@@ -38,7 +38,7 @@ if (!$kategori) {
             <i class="bi bi-folder2-open"></i> <?php echo $page_title; ?>
         </h1>
         <a href="tag.php" class="btn btn-outline-secondary">
-            <i class="bi bi-arrow-left"></i> Kembali
+            Kembali
         </a>
     </div>
 

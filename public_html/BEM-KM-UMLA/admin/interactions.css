@@ -1,0 +1,80 @@
+.btn:not(.btn-link):not(.btn-close) {
+    border-color: currentColor !important;
+    background-color: transparent !important;
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.btn.btn-primary,
+.btn.btn-outline-primary {
+    color: #2a1135 !important;
+}
+
+.btn.btn-success,
+.btn.btn-outline-success {
+    color: #1f6b25 !important;
+}
+
+.btn.btn-danger,
+.btn.btn-outline-danger {
+    color: #a32818 !important;
+}
+
+.btn.btn-warning,
+.btn.btn-outline-warning {
+    color: #7f5a05 !important;
+}
+
+.btn.btn-info,
+.btn.btn-outline-info {
+    color: #00695c !important;
+}
+
+.btn.btn-secondary,
+.btn.btn-outline-secondary,
+.btn.btn-dark,
+.btn.btn-outline-dark,
+.btn.btn-light,
+.btn.btn-outline-light {
+    color: #2a1135 !important;
+}
+
+.btn:not(.btn-link):not(.btn-close):hover,
+.btn:not(.btn-link):not(.btn-close):focus-visible,
+.btn:not(.btn-link):not(.btn-close):active {
+    border-color: #2a1135 !important;
+    background-color: #2a1135 !important;
+    color: #f4cf5c !important;
+}
+
+.btn:not(.btn-link):not(.btn-close):hover {
+    transform: translateY(-1px);
+}
+
+.btn:not(.btn-link):not(.btn-close):active {
+    transform: translateY(0);
+}
+
+.btn:not(.btn-link):not(.btn-close):focus-visible {
+    outline: 2px solid #2a1135;
+    outline-offset: 3px;
+}
+
+.sidebar .nav-link {
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    border-left-color: #f4cf5c;
+    background: #2a1135;
+    color: #f4cf5c;
+}
+
+.sidebar .collapse-btn {
+    transition: color 180ms ease, transform 180ms ease;
+}
+
+a,
+button {
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}

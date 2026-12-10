@@ -189,7 +189,7 @@ include 'header.php';
             <i class="bi bi-info-circle"></i> <?php echo $page_title; ?>
         </h1>
         <a href="media.php" class="btn btn-outline-secondary btn-sm">
-            <i class="bi bi-arrow-left"></i> Kembali ke Media
+            Kembali ke Media
         </a>
     </div>
 
@@ -323,8 +323,8 @@ include 'header.php';
                                             </td>
                                             <td>
                                                 <a href="<?php echo $baseurl; ?>/detail_berita.php?slug=<?php echo urlencode($art['slug']); ?>"
-                                                   target="_blank" class="btn btn-sm btn-outline-secondary">
-                                                    <i class="bi bi-box-arrow-up-right"></i>
+                                                   target="_blank" class="btn btn-sm btn-outline-secondary" aria-label="Buka artikel">
+                                                    <i class="bi bi-circle" aria-hidden="true"></i>
                                                 </a>
                                             </td>
                                         </tr>

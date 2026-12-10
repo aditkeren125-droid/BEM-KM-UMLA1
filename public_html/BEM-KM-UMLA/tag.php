@@ -125,7 +125,7 @@ if (!function_exists('formatTanggalIndo')) {
             <nav aria-label="Page navigation" class="mt-3">
                 <ul class="pagination pagination-custom justify-content-center">
                     <li class="page-item <?php echo $halaman <= 1 ? 'disabled' : ''; ?>">
-                        <a class="page-link" href="?slug=<?php echo urlencode($slug); ?>&page=<?php echo max(1, $halaman - 1); ?>"><i class="fas fa-chevron-left"></i></a>
+                        <a class="page-link" href="?slug=<?php echo urlencode($slug); ?>&page=<?php echo max(1, $halaman - 1); ?>" aria-label="Halaman sebelumnya"><span class="arrow-icon" aria-hidden="true"></span></a>
                     </li>
                     <?php for ($i = 1; $i <= $totalHalaman; $i++): ?>
                         <li class="page-item <?php echo $i === $halaman ? 'active' : ''; ?>">
@@ -133,7 +133,7 @@ if (!function_exists('formatTanggalIndo')) {
                         </li>
                     <?php endfor; ?>
                     <li class="page-item <?php echo $halaman >= $totalHalaman ? 'disabled' : ''; ?>">
-                        <a class="page-link" href="?slug=<?php echo urlencode($slug); ?>&page=<?php echo min($totalHalaman, $halaman + 1); ?>"><i class="fas fa-chevron-right"></i></a>
+                        <a class="page-link" href="?slug=<?php echo urlencode($slug); ?>&page=<?php echo min($totalHalaman, $halaman + 1); ?>" aria-label="Halaman berikutnya"><span class="arrow-icon" aria-hidden="true"></span></a>
                     </li>
                 </ul>
             </nav>

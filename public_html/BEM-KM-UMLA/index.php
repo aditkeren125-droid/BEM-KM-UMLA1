@@ -99,8 +99,8 @@ HERO
                 menumbuhkan potensi, dan menciptakan perubahan yang berkeadilan.
             </p>
             <div class="hero-actions">
-                <a class="btn btn-primary" href="#gerak">Kenali gerakan kami <span class="arrow-icon">↗</span></a>
-                <a class="text-link light" href="<?php echo e($baseurl); ?>/kegiatan.php">Lihat agenda <span class="arrow-icon">↗</span></a>
+                <a class="btn btn-primary" href="#gerak">Kenali gerakan kami <span class="cta-mark" aria-hidden="true"></span></a>
+                <a class="text-link light" href="<?php echo e($baseurl); ?>/kegiatan.php">Lihat agenda <span class="cta-mark" aria-hidden="true"></span></a>
             </div>
         </div>
 
@@ -116,7 +116,7 @@ HERO
         <span>ORGANIZE</span>
         <span>EDUCATE</span>
         <span>AGITATE</span>
-        <span class="hero-scroll">SCROLL TO EXPLORE ↓</span>
+        <span class="hero-scroll">SCROLL TO EXPLORE <span class="arrow-icon" aria-hidden="true"></span></span>
     </div>
 </section>
 
@@ -134,7 +134,7 @@ TENTANG KAMI
                 BEM-KM-UMLA bukan sekadar organisasi. Kami adalah ruang bertemu bagi mahasiswa yang ingin belajar,
                 menyuarakan gagasan, dan mengubah keresahan menjadi gerakan.
             </p>
-            <a class="arrow-link" href="<?php echo e($baseurl); ?>/tentang_kami.php">Selengkapnya tentang kami <span class="arrow-icon">↗</span></a>
+            <a class="arrow-link" href="<?php echo e($baseurl); ?>/tentang_kami.php">Selengkapnya tentang kami <span class="arrow-icon" aria-hidden="true"></span></a>
         </div>
     </div>
 </section>
@@ -155,8 +155,8 @@ KABINET SATU ARAH
                 Bersinergi dalam menciptakan inovasi dan mewujudkan kesejahteraan mahasiswa.
             </p>
             <div class="hero-actions">
-                <a class="btn btn-primary" href="<?php echo e($baseurl); ?>/tentang_kami.php#visi-misi">Lihat visi &amp; misi <span class="arrow-icon">↗</span></a>
-                <a class="text-link light" href="<?php echo e($baseurl); ?>/tentang_kami.php#filosofi-logo">Filosofi logo <span class="arrow-icon">↗</span></a>
+                <a class="btn btn-primary" href="<?php echo e($baseurl); ?>/tentang_kami.php#visi-misi">Lihat visi &amp; misi <span class="arrow-icon" aria-hidden="true"></span></a>
+                <a class="text-link light" href="<?php echo e($baseurl); ?>/tentang_kami.php#filosofi-logo">Filosofi logo <span class="arrow-icon" aria-hidden="true"></span></a>
             </div>
         </div>
     </div>
@@ -185,7 +185,7 @@ if ($utama):
                 </div>
                 <h2><a href="<?php echo e($utama_url); ?>"><?php echo e($utama['judul']); ?></a></h2>
                 <p><?php echo e($utama['excerpt']); ?></p>
-                <a class="btn btn-dark" href="<?php echo e($utama_url); ?>">Baca selengkapnya <span class="arrow-icon">↗</span></a>
+                <a class="btn btn-dark" href="<?php echo e($utama_url); ?>">Baca selengkapnya <span class="arrow-icon" aria-hidden="true"></span></a>
             </div>
         </article>
     </div>
@@ -202,7 +202,7 @@ STRUKTUR KABINET
                 <p class="eyebrow">STRUKTUR KABINET</p>
                 <h2>Kerja kolektif,<br><em>arah yang jelas.</em></h2>
             </div>
-            <a class="arrow-link" href="<?php echo e($baseurl); ?>/struktur.php">Lihat struktur lengkap <span class="arrow-icon">↗</span></a>
+            <a class="arrow-link" href="<?php echo e($baseurl); ?>/struktur.php">Lihat struktur lengkap <span class="arrow-icon" aria-hidden="true"></span></a>
         </div>
 
         <div class="people-grid">
@@ -221,7 +221,7 @@ STRUKTUR KABINET
                     </div>
                     <p class="role"><?php echo e($o['jabatan']); ?></p>
                     <h3><?php echo e($o['nama']); ?></h3>
-                    <span class="card-arrow">↗</span>
+                    <span class="card-arrow" aria-hidden="true"></span>
                 </div>
             <?php endforeach; ?>
         </div>
@@ -245,11 +245,11 @@ LAYANAN MAHASISWA
 
         <div class="service-grid">
             <a class="service-card service-main" href="<?php echo e($baseurl); ?>/layanan.php#aspirasi">
-                <span class="service-icon arrow-icon">↗</span>
+                <span class="service-icon arrow-icon" aria-hidden="true"></span>
                 <span class="service-kicker">ADVOKASI</span>
                 <h3>Lapor Aspirasi</h3>
                 <p>Sampaikan persoalan dan aspirasi akademik maupun kemahasiswaan secara aman dan terarah.</p>
-                <span class="service-cta">Mulai menyampaikan <b>→</b></span>
+                <span class="service-cta">Mulai menyampaikan <span class="service-cta-mark" aria-hidden="true"></span></span>
             </a>
 
             <a class="service-card" href="<?php echo e($baseurl); ?>/layanan.php#volunteer">
@@ -257,7 +257,7 @@ LAYANAN MAHASISWA
                 <span class="service-kicker">KONTRIBUSI</span>
                 <h3>Volunteer</h3>
                 <p>Jadilah bagian dari kepanitiaan dan aksi sosial yang berdampak.</p>
-                <span class="service-cta">Gabung sekarang <b>→</b></span>
+                <span class="service-cta">Gabung sekarang <span class="service-cta-mark" aria-hidden="true"></span></span>
             </a>
 
             <a class="service-card" href="<?php echo e($baseurl); ?>/layanan.php#kolaborasi">
@@ -265,7 +265,7 @@ LAYANAN MAHASISWA
                 <span class="service-kicker">KOLABORASI</span>
                 <h3>Ruang Kolaborasi</h3>
                 <p>Bangun kerja sama program dengan Ormawa dan komunitas mahasiswa.</p>
-                <span class="service-cta">Ajukan kolaborasi <b>→</b></span>
+                <span class="service-cta">Ajukan kolaborasi <span class="service-cta-mark" aria-hidden="true"></span></span>
             </a>
         </div>
     </div>
@@ -281,7 +281,7 @@ KALENDER KEGIATAN
                 <p class="eyebrow light">KALENDER KEGIATAN</p>
                 <h2>Agenda yang<br><em>menggerakkan.</em></h2>
             </div>
-            <a class="arrow-link light" href="<?php echo e($baseurl); ?>/kegiatan.php">Lihat semua kegiatan <span class="arrow-icon">↗</span></a>
+            <a class="arrow-link light" href="<?php echo e($baseurl); ?>/kegiatan.php">Lihat semua kegiatan <span class="arrow-icon" aria-hidden="true"></span></a>
         </div>
 
         <div class="agenda-list">
@@ -295,7 +295,7 @@ KALENDER KEGIATAN
                         <span class="agenda-type"><?php echo e($a['type']); ?></span>
                         <h3><?php echo e($a['title']); ?></h3>
                     </div>
-                    <span class="agenda-arrow">↗</span>
+                    <span class="agenda-arrow" aria-hidden="true"></span>
                 </a>
             <?php endforeach; ?>
             <?php if (!$agenda): ?>
@@ -315,7 +315,7 @@ KABAR TERBARU
                 <p class="eyebrow">KABAR TERBARU</p>
                 <h2>Cerita dari<br><em>ruang gerak kami.</em></h2>
             </div>
-            <a class="arrow-link" href="<?php echo e($baseurl); ?>/kategori.php?slug=artikel">Semua artikel <span class="arrow-icon">↗</span></a>
+            <a class="arrow-link" href="<?php echo e($baseurl); ?>/kategori.php?slug=artikel">Semua artikel <span class="arrow-icon" aria-hidden="true"></span></a>
         </div>
 
         <div class="news-grid">
@@ -340,7 +340,7 @@ KABAR TERBARU
                         </div>
                         <h3><a href="<?php echo e($post_url); ?>"><?php echo e($post['judul']); ?></a></h3>
                         <p><?php echo e($post['excerpt']); ?></p>
-                        <a class="read-more" href="<?php echo e($post_url); ?>">Baca selengkapnya <span class="arrow-icon">↗</span></a>
+                        <a class="read-more" href="<?php echo e($post_url); ?>">Baca selengkapnya <span class="arrow-icon" aria-hidden="true"></span></a>
                     </div>
                 </article>
             <?php endforeach; ?>
@@ -356,7 +356,7 @@ FAQ
         <div>
             <p class="eyebrow">PERTANYAAN UMUM</p>
             <h2>Punya pertanyaan?<br><em>Kami siap menjawab.</em></h2>
-            <a class="btn btn-dark" href="<?php echo e($baseurl); ?>/kontak.php">Hubungi kami <span class="arrow-icon">↗</span></a>
+            <a class="btn btn-dark" href="<?php echo e($baseurl); ?>/kontak.php">Hubungi kami <span class="arrow-icon" aria-hidden="true"></span></a>
         </div>
 
         <div class="faq-list">

@@ -40,7 +40,7 @@ include 'header.php';
 <section class="section">
     <div class="container event-detail">
         <?php if ($agenda): ?>
-            <a class="arrow-link event-back" href="<?php echo e($baseurl); ?>/kegiatan.php">← Kembali ke kalender kegiatan</a>
+            <a class="arrow-link event-back" href="<?php echo e($baseurl); ?>/kegiatan.php">Kembali ke kalender kegiatan</a>
             <?php if ($agenda['poster']): ?>
                 <img class="event-poster" src="<?php echo e(url_upload($agenda['poster'])); ?>" alt="Poster <?php echo e($agenda['judul']); ?>">
             <?php endif; ?>
@@ -78,7 +78,7 @@ include 'header.php';
                 </aside>
             </div>
         <?php else: ?>
-            <a class="arrow-link" href="<?php echo e($baseurl); ?>/kegiatan.php">← Kembali ke kalender kegiatan</a>
+            <a class="arrow-link" href="<?php echo e($baseurl); ?>/kegiatan.php">Kembali ke kalender kegiatan</a>
         <?php endif; ?>
     </div>
 </section>

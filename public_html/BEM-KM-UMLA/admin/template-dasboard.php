@@ -135,6 +135,7 @@
       padding: 2.5rem; width: 400px;
     }
   </style>
+  <link rel="stylesheet" href="interactions.css?v=1">
 </head>
 <body>
  
@@ -162,7 +163,7 @@
   <div class="logo sticky-top bg-dark"> 
     <span>⚡ Bulban </span>
     <button class="collapse-btn" onclick="toggleSidebar()" title="Toggle Sidebar">
-      <i class="bi bi-chevron-double-left" id="sidebarToggleIcon"></i>
+      <i class="bi bi-circle" id="sidebarToggleIcon" aria-hidden="true"></i>
     </button>
   </div>
   <nav>
@@ -173,7 +174,7 @@
     <a href="#" class="nav-link"><i class="bi bi-tag"></i> <span>Brands</span></a>
     <div class="section-title">Inventory</div>
     <a href="#" class="nav-link"><i class="bi bi-clipboard-data"></i> <span>Inventory</span></a>
-    <a href="#" class="nav-link"><i class="bi bi-arrow-left-right"></i> <span>Stock Adjustment</span></a>
+    <a href="#" class="nav-link"><i class="bi bi-sliders"></i> <span>Stock Adjustment</span></a>
     <a href="#" class="nav-link"><i class="bi bi-building"></i> <span>Warehouse</span></a>
     <a href="#" class="nav-link"><i class="bi bi-truck"></i> <span>Suppliers</span></a>
     <div class="section-title">Sales</div>
@@ -198,7 +199,7 @@
     <a href="#" class="nav-link"><i class="bi bi-shield-lock"></i> <span>Users & Roles</span></a>
     <a href="#" class="nav-link"><i class="bi bi-activity"></i> <span>Activity Logs</span></a>
     <a href="#" class="nav-link"><i class="bi bi-gear"></i> <span>Settings</span></a>
-    <a href="#" class="nav-link text-danger" onclick="document.getElementById('appContainer').style.display='none'; document.getElementById('loginPage').style.display='flex';"><i class="bi bi-box-arrow-right"></i> <span>Logout</span></a>
+    <a href="#" class="nav-link text-danger" onclick="document.getElementById('appContainer').style.display='none'; document.getElementById('loginPage').style.display='flex';"><span>Logout</span></a>
   </nav>
 </aside>
 
@@ -230,7 +231,7 @@
       <div class="col-md-2"><div class="stat-card"><div><div class="stat-label">Pending</div><div class="stat-value text-warning">23</div></div><i class="bi bi-clock fs-3 text-warning opacity-50"></i></div></div>
       <div class="col-md-2"><div class="stat-card"><div><div class="stat-label">Revenue</div><div class="stat-value text-success">Rp 185M</div></div><i class="bi bi-cash-stack fs-3 text-success opacity-50"></i></div></div>
       <div class="col-md-2"><div class="stat-card"><div><div class="stat-label">Low Stock</div><div class="stat-value text-danger">12</div></div><i class="bi bi-exclamation-triangle fs-3 text-danger opacity-50"></i></div></div>
-      <div class="col-md-2"><div class="stat-card"><div><div class="stat-label">Returns</div><div class="stat-value">5</div></div><i class="bi bi-arrow-repeat fs-3 text-secondary opacity-50"></i></div></div>
+      <div class="col-md-2"><div class="stat-card"><div><div class="stat-label">Returns</div><div class="stat-value">5</div></div><i class="bi bi-box-seam fs-3 text-secondary opacity-50"></i></div></div>
     </div>
 
     <!-- Sales Chart + Recent Orders -->
@@ -438,13 +439,13 @@
     mainWrapper.classList.toggle('expanded');
     footerBar.classList.toggle('expanded');
     
-    // Toggle icon direction
+    // Toggle the visual state
     if (sidebar.classList.contains('collapsed')) {
-      icon.classList.remove('bi-chevron-double-left');
-      icon.classList.add('bi-chevron-double-right');
+      icon.classList.remove('bi-circle');
+      icon.classList.add('bi-circle-fill');
     } else {
-      icon.classList.remove('bi-chevron-double-right');
-      icon.classList.add('bi-chevron-double-left');
+      icon.classList.remove('bi-circle-fill');
+      icon.classList.add('bi-circle');
     }
   }
 </script>

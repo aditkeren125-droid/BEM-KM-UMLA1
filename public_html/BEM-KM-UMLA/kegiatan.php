@@ -82,8 +82,8 @@ include 'header.php';
                         <h2><?php echo e($monthLabel); ?> <span><?php echo e($yearLabel); ?></span></h2>
                     </div>
                     <nav class="calendar-month-nav" aria-label="Navigasi bulan">
-                        <a href="?<?php echo e(http_build_query(['bulan' => $previousMonth, 'kategori' => $selectedCategory])); ?>" aria-label="Bulan sebelumnya">‹</a>
-                        <a href="?<?php echo e(http_build_query(['bulan' => $followingMonth, 'kategori' => $selectedCategory])); ?>" aria-label="Bulan berikutnya">›</a>
+                        <a href="?<?php echo e(http_build_query(['bulan' => $previousMonth, 'kategori' => $selectedCategory])); ?>" aria-label="Bulan sebelumnya"><span class="arrow-icon" aria-hidden="true"></span></a>
+                        <a href="?<?php echo e(http_build_query(['bulan' => $followingMonth, 'kategori' => $selectedCategory])); ?>" aria-label="Bulan berikutnya"><span class="arrow-icon" aria-hidden="true"></span></a>
                     </nav>
                 </div>
 
@@ -166,7 +166,7 @@ include 'header.php';
                         <img class="calendar-event-poster" src="<?php echo e(url_upload($item['poster'])); ?>" alt="Poster <?php echo e($item['judul']); ?>" loading="lazy">
                     <?php endif; ?>
                     <?php if ($item['deskripsi']): ?><p><?php echo e_br($item['deskripsi']); ?></p><?php endif; ?>
-                    <a class="calendar-event-link" href="<?php echo e($baseurl); ?>/detail_kegiatan.php?id=<?php echo (int) $item['id_agenda']; ?>">Lihat detail kegiatan <span class="arrow-icon">↗</span></a>
+                    <a class="calendar-event-link" href="<?php echo e($baseurl); ?>/detail_kegiatan.php?id=<?php echo (int) $item['id_agenda']; ?>">Lihat detail kegiatan <span class="arrow-icon" aria-hidden="true"></span></a>
                 </article>
             <?php endforeach; ?>
         </div>

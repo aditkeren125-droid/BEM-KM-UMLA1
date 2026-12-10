@@ -118,10 +118,12 @@ a {
     background: var(--gold);
 }
 .nav-cta {
-    background: var(--gold);
+    background: transparent;
     color: var(--ink) !important;
     border-radius: 99px;
     padding: 11px 16px !important;
+    border: 1px solid rgba(42, 17, 53, 0.22);
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 .nav-cta:after {
     display: none;
@@ -192,9 +194,6 @@ h1 {
 .hero .text-link.light {
     color: var(--ink);
 }
-.hero .text-link .arrow-icon {
-    color: #5a1f6b;
-}
 .section-dark .eyebrow {
     color: var(--yellow);
 }
@@ -227,26 +226,105 @@ h2 {
     align-items: center;
     margin-top: 34px;
 }
+.hero-actions > .btn-primary,
+.hero-actions > .text-link {
+    display: inline-flex;
+    flex: 0 0 220px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 220px;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 12px 20px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+.hero-actions > .btn-primary:hover,
+.hero-actions > .text-link:hover,
+.hero-actions > .btn-primary:focus-visible,
+.hero-actions > .text-link:focus-visible,
+.hero-actions > .btn-primary:active,
+.hero-actions > .text-link:active {
+    background: var(--ink);
+    color: var(--yellow);
+}
+.hero-actions > .btn-primary:hover,
+.hero-actions > .text-link:hover {
+    transform: translateY(-2px);
+}
+.hero-actions > .btn-primary:focus-visible,
+.hero-actions > .text-link:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+.hero-actions > .btn-primary:active,
+.hero-actions > .text-link:active {
+    transform: translateY(0);
+}
+.hero-actions .cta-mark {
+    display: inline-block;
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    transition: transform 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+.hero-actions > a:hover .cta-mark,
+.hero-actions > a:focus-visible .cta-mark {
+    transform: scale(1.12);
+    background-color: rgba(244, 207, 92, 0.18);
+    box-shadow: 0 0 0 3px rgba(244, 207, 92, 0.1);
+}
 .btn {
     display: inline-flex;
     gap: 10px;
     align-items: center;
     padding: 14px 20px;
     border-radius: 4px;
+    border: 1px solid rgba(42, 17, 53, 0.22);
+    background: transparent;
+    color: var(--ink);
     font-weight: 700;
     font-size: 13px;
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 .btn-primary {
-    background: var(--gold);
+    background: transparent;
     color: var(--ink);
 }
-.hero .btn-primary {
-    background: var(--ink);
-    color: var(--yellow);
-}
 .btn-dark {
+    background: transparent;
+    color: var(--ink);
+}
+.btn:hover,
+.btn:focus-visible,
+.btn:active,
+.nav-cta:hover,
+.nav-cta:focus-visible,
+.nav-cta:active {
+    border-color: var(--ink);
     background: var(--ink);
-    color: #fff;
+    color: var(--yellow) !important;
+}
+.btn:hover,
+.nav-cta:hover {
+    transform: translateY(-1px);
+}
+.btn:active,
+.nav-cta:active {
+    transform: translateY(0);
+}
+.btn:focus-visible,
+.nav-cta:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
 }
 .text-link,
 .arrow-link {
@@ -271,25 +349,20 @@ h2 {
     height: 22px;
     border: 1px solid rgba(42, 17, 53, 0.18);
     border-radius: 50%;
-    background: rgba(42, 17, 53, 0.05);
+    background: transparent;
     font-size: 14px;
     line-height: 1;
     transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
 }
-.btn-dark .arrow-icon,
-.hero .btn-primary .arrow-icon {
-    border-color: rgba(244, 207, 92, 0.3);
-    background: rgba(244, 207, 92, 0.1);
-}
 .announcement a .arrow-icon {
     border-color: rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.09);
+    background: transparent;
 }
 .section-dark .text-link .arrow-icon,
 .section-dark .arrow-link .arrow-icon,
 .section-dark .agenda-arrow {
     border-color: rgba(244, 207, 92, 0.3);
-    background: rgba(244, 207, 92, 0.1);
+    background: transparent;
 }
 .btn:hover .arrow-icon,
 .text-link:hover .arrow-icon,
@@ -300,6 +373,15 @@ h2 {
 .calendar-event-link:hover .arrow-icon,
 .calendar-event:hover .agenda-arrow {
     transform: translate(2px, -2px);
+    background: rgba(244, 207, 92, 0.14);
+}
+.announcement a:hover .arrow-icon {
+    background: rgba(255, 255, 255, 0.12);
+}
+.btn:hover .arrow-icon,
+.nav-cta:hover .arrow-icon,
+.hero-actions > .text-link:hover .arrow-icon {
+    border-color: rgba(244, 207, 92, 0.6);
 }
 .light {
     color: #fff;
@@ -485,9 +567,18 @@ h2 {
     font-weight: 700;
     margin-top: auto;
 }
-.service-cta b {
-    font-size: 18px;
+.service-cta-mark {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
     margin-left: 8px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    transition: transform 180ms ease, background-color 180ms ease;
+}
+.service-cta:hover .service-cta-mark {
+    transform: scale(1.2);
+    background: currentColor;
 }
 .section-dark {
     background: var(--ink);
@@ -683,6 +774,15 @@ h2 {
     }
     .hero {
         padding-top: 65px;
+    }
+    .hero-actions {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .hero-actions > .btn-primary,
+    .hero-actions > .text-link {
+        flex-basis: 100%;
+        width: 100%;
     }
     .hero-grid,
     .intro-grid,
@@ -1258,16 +1358,25 @@ h2 {
     place-items: center;
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.04);
+    background: transparent;
     color: #fff;
     font: 400 28px/1 var(--sans);
     text-decoration: none;
-    transition: background 160ms ease, border-color 160ms ease;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+.calendar-month-nav .arrow-icon {
+    border-color: rgba(255, 255, 255, 0.35);
+    background: transparent;
 }
 .calendar-month-nav a:hover,
 .calendar-month-nav a:focus-visible {
-    border-color: #ff343b;
-    background: #8e1017;
+    border-color: var(--yellow);
+    background: var(--ink);
+    color: var(--yellow);
+}
+.calendar-month-nav a:hover .arrow-icon,
+.calendar-month-nav a:focus-visible .arrow-icon {
+    border-color: var(--yellow);
 }
 .calendar-filter {
     display: flex;
@@ -1292,16 +1401,24 @@ h2 {
     background: #1d0b0c;
 }
 .calendar-filter button {
-    border: 1px solid #a9161c;
+    border: 1px solid rgba(255, 255, 255, 0.24);
     border-radius: 9px;
-    background: #97151b;
-    color: #fff;
+    background: transparent;
+    color: #f7eeee;
     padding: 9px 14px;
     font: 700 12px var(--display);
     cursor: pointer;
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.calendar-filter button:hover,
+.calendar-filter button:focus-visible,
+.calendar-filter button:active {
+    border-color: var(--yellow);
+    background: var(--ink);
+    color: var(--yellow);
 }
 .calendar-filter button:hover {
-    background: #c21d25;
+    transform: translateY(-1px);
 }
 .calendar-weekdays,
 .calendar-grid {
@@ -1330,12 +1447,12 @@ h2 {
     aspect-ratio: auto;
     border: 1px solid rgba(255, 255, 255, 0.075);
     border-radius: 12px;
-    background: rgba(13, 3, 4, 0.42);
+    background: transparent;
     color: #b5a9a9;
     padding: 10px;
     font: 700 15px var(--display);
     text-align: left;
-    transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
 button.calendar-day {
     cursor: pointer;
@@ -1343,9 +1460,9 @@ button.calendar-day {
 button.calendar-day:hover,
 button.calendar-day:focus-visible {
     outline: none;
-    border-color: #c52b31;
-    background: rgba(141, 18, 24, 0.3);
-    color: #fff;
+    border-color: var(--yellow);
+    background: var(--ink);
+    color: var(--yellow);
 }
 .calendar-day.is-today {
     border-color: #f6c6c7;
@@ -1353,9 +1470,9 @@ button.calendar-day:focus-visible {
 }
 .calendar-day.is-selected,
 .calendar-day.is-selected:hover {
-    border-color: #b81a20;
-    background: #791015;
-    color: #fff;
+    border-color: var(--yellow);
+    background: var(--ink);
+    color: var(--yellow);
 }
 .calendar-day.has-agenda {
     color: #fff;
@@ -1516,6 +1633,7 @@ button.calendar-day:focus-visible {
     .calendar-experience {
         padding: 34px 0 58px;
     }
+
     .calendar-page-heading {
         margin-bottom: 22px;
     }
@@ -1574,4 +1692,11 @@ button.calendar-day:focus-visible {
         border-radius: 20px;
         padding: 24px 20px;
     }
+}
+
+a,
+button,
+input[type="submit"],
+input[type="button"] {
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }

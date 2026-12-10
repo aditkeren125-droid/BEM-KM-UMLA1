@@ -14,7 +14,7 @@ HERO
         <p class="eyebrow">HUBUNGI KAMI</p>
         <h1>Mari mulai<br><em>percakapan.</em></h1>
         <p>Ada pertanyaan, ide, atau ingin berkolaborasi? Sampaikan melalui kanal resmi BEM-KM-UMLA.</p>
-        <a class="btn btn-primary" href="mailto:<?php echo e($emailK); ?>">Kirim email <span class="arrow-icon">↗</span></a>
+        <a class="btn btn-primary" href="mailto:<?php echo e($emailK); ?>">Kirim email <span class="arrow-icon" aria-hidden="true"></span></a>
     </div>
 </section>
 

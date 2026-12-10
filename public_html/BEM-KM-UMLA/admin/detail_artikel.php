@@ -50,7 +50,7 @@ $statusBadge = match (strtolower($post['status'] ?? '')) {
             <i class="bi bi-file-earmark-text"></i> <?php echo $page_title; ?>
         </h1>
         <a href="data_artikel.php" class="btn btn-outline-secondary">
-            <i class="bi bi-arrow-left"></i> Kembali
+            Kembali
         </a>
     </div>
 

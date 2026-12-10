@@ -21,13 +21,13 @@
     mainWrapper.classList.toggle('expanded');
     footerBar.classList.toggle('expanded');
     
-    // Toggle icon direction
+    // Toggle the visual state
     if (sidebar.classList.contains('collapsed')) {
-      icon.classList.remove('bi-chevron-double-left');
-      icon.classList.add('bi-chevron-double-right');
+      icon.classList.remove('bi-circle');
+      icon.classList.add('bi-circle-fill');
     } else {
-      icon.classList.remove('bi-chevron-double-right');
-      icon.classList.add('bi-chevron-double-left');
+      icon.classList.remove('bi-circle-fill');
+      icon.classList.add('bi-circle');
     }
   }
 </script>

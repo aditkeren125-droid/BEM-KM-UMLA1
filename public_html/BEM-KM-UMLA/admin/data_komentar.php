@@ -194,7 +194,7 @@ include 'header.php';
                         <div class="text-muted small mb-2">
                             Pada artikel:
                             <a href="<?php echo $baseurl; ?>/detail_berita.php?slug=<?php echo urlencode($k['slug']); ?>" target="_blank">
-                                <?php echo htmlspecialchars($k['judul']); ?> <i class="bi bi-box-arrow-up-right"></i>
+                                <?php echo htmlspecialchars($k['judul']); ?>
                             </a>
                         </div>
 

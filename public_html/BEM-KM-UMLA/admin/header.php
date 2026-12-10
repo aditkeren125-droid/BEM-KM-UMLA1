@@ -24,6 +24,7 @@ if (!isset($_SESSION['id_user'] )) {
   
   <!--style css-->
   <link rel="stylesheet" href="<?php echo $baseurl; ?>/admin/style.css?v=<?php echo time(); ?>"/>
+  <link rel="stylesheet" href="<?php echo $baseurl; ?>/admin/interactions.css?v=1"/>
 </head>
 <body>
   

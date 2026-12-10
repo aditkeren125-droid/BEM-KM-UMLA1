@@ -160,6 +160,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
     
   </style>
+  <link rel="stylesheet" href="<?php echo $baseurl; ?>/admin/interactions.css?v=1"/>
 </head>
 <body>
 

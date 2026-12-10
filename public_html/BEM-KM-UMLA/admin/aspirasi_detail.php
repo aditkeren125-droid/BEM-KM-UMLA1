@@ -127,7 +127,7 @@ include 'header.php';
 
     <div class="d-flex justify-content-between flex-wrap align-items-center pt-3 mb-3 gap-2">
         <h1 class="h4 mb-0"><i class="bi bi-megaphone"></i> <code><?php echo e($a['kode_tiket']); ?></code></h1>
-        <a href="aspirasi.php" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Kembali</a>
+        <a href="aspirasi.php" class="btn btn-outline-secondary btn-sm">Kembali</a>
     </div>
 
     <?php echo flash_tampil(); ?>

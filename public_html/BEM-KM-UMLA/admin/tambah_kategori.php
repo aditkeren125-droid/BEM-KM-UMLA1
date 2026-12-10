@@ -152,7 +152,7 @@ include 'header.php';
             <i class="bi bi-tag"></i> <?php echo htmlspecialchars($page_title); ?>
         </h1>
         <a href="kategori.php" class="btn btn-outline-secondary btn-sm">
-            <i class="bi bi-arrow-left"></i> Kembali
+            Kembali
         </a>
     </div>
 

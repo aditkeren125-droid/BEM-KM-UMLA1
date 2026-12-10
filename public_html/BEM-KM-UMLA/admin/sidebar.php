@@ -33,7 +33,7 @@ function isActive($page) {
   <div class="logo sticky-top bg-dark">
     <span>⚡ BEM-KM-UMLA </span>
     <button class="collapse-btn" onclick="toggleSidebar()" title="Toggle Sidebar">
-      <i class="bi bi-chevron-double-left" id="sidebarToggleIcon"></i>
+      <i class="bi bi-circle" id="sidebarToggleIcon" aria-hidden="true"></i>
     </button>
   </div>
   <nav>
@@ -116,7 +116,7 @@ function isActive($page) {
       <i class="bi bi-person-circle"></i> <span>My Profile</span>
     </a>
     <a href="<?php echo $baseurl; ?>/admin/logout.php" class="nav-link text-danger">
-      <i class="bi bi-box-arrow-right"></i> <span>Logout</span>
+      <span>Logout</span>
     </a>
   </nav>
 </aside>

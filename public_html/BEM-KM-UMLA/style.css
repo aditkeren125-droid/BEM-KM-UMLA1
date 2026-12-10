@@ -192,7 +192,7 @@ h1 {
 .hero .text-link.light {
     color: var(--ink);
 }
-.hero .text-link span {
+.hero .text-link .arrow-icon {
     color: #5a1f6b;
 }
 .section-dark .eyebrow {
@@ -214,8 +214,8 @@ h2 {
     font-size: 18px;
     line-height: 1.7;
 }
-.section-dark .text-link span,
-.section-dark .arrow-link span {
+.section-dark .text-link .arrow-icon,
+.section-dark .arrow-link .arrow-icon {
     color: var(--yellow);
 }
 .section-dark .hero-lead {
@@ -229,7 +229,7 @@ h2 {
 }
 .btn {
     display: inline-flex;
-    gap: 16px;
+    gap: 10px;
     align-items: center;
     padding: 14px 20px;
     border-radius: 4px;
@@ -253,12 +253,53 @@ h2 {
     font-weight: 700;
     font-size: 13px;
 }
-.text-link span,
-.arrow-link span,
-.read-more span {
+.text-link .arrow-icon,
+.arrow-link .arrow-icon,
+.read-more .arrow-icon {
     color: var(--red);
-    font-size: 18px;
-    margin-left: 8px;
+    font-size: 14px;
+    margin-left: 6px;
+}
+.arrow-icon,
+.card-arrow,
+.service-icon.arrow-icon,
+.agenda-arrow {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border: 1px solid rgba(42, 17, 53, 0.18);
+    border-radius: 50%;
+    background: rgba(42, 17, 53, 0.05);
+    font-size: 14px;
+    line-height: 1;
+    transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+.btn-dark .arrow-icon,
+.hero .btn-primary .arrow-icon {
+    border-color: rgba(244, 207, 92, 0.3);
+    background: rgba(244, 207, 92, 0.1);
+}
+.announcement a .arrow-icon {
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.09);
+}
+.section-dark .text-link .arrow-icon,
+.section-dark .arrow-link .arrow-icon,
+.section-dark .agenda-arrow {
+    border-color: rgba(244, 207, 92, 0.3);
+    background: rgba(244, 207, 92, 0.1);
+}
+.btn:hover .arrow-icon,
+.text-link:hover .arrow-icon,
+.arrow-link:hover .arrow-icon,
+.read-more:hover .arrow-icon,
+.announcement a:hover .arrow-icon,
+.nav-cta:hover .arrow-icon,
+.calendar-event-link:hover .arrow-icon,
+.calendar-event:hover .agenda-arrow {
+    transform: translate(2px, -2px);
 }
 .light {
     color: #fff;
@@ -400,7 +441,6 @@ h2 {
     position: absolute;
     right: 24px;
     bottom: 24px;
-    font-size: 20px;
 }
 .service-grid {
     display: grid;
@@ -491,7 +531,6 @@ h2 {
 }
 .agenda-arrow {
     color: var(--yellow);
-    font-size: 22px;
 }
 .news-grid {
     display: grid;

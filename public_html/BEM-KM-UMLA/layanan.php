@@ -117,7 +117,7 @@ $emailL = setting('email_kontak', 'bemkm@umla.ac.id');
 <section class="section">
     <div class="container service-grid">
         <div class="service-card service-main">
-            <span class="service-icon">↗</span>
+            <span class="service-icon arrow-icon">↗</span>
             <span class="service-kicker">ADVOKASI</span>
             <h3>Lapor Aspirasi</h3>
             <p>Formulir digital untuk laporan UKT, fasilitas kampus, akademik, kemahasiswaan, dan isu lain yang perlu dikawal.</p>
@@ -129,7 +129,7 @@ $emailL = setting('email_kontak', 'bemkm@umla.ac.id');
             <span class="service-kicker">KONTRIBUSI</span>
             <h3>Volunteer</h3>
             <p>Daftarkan diri untuk terlibat dalam aksi sosial, kepanitiaan, dan program pemberdayaan.</p>
-            <a class="arrow-link" href="mailto:<?php echo e($emailL); ?>?subject=Pendaftaran%20Volunteer">Daftar volunteer <span>↗</span></a>
+            <a class="arrow-link" href="mailto:<?php echo e($emailL); ?>?subject=Pendaftaran%20Volunteer">Daftar volunteer <span class="arrow-icon">↗</span></a>
         </div>
 
         <div id="kolaborasi" class="service-card">
@@ -137,7 +137,7 @@ $emailL = setting('email_kontak', 'bemkm@umla.ac.id');
             <span class="service-kicker">KOLABORASI</span>
             <h3>Ruang Kolaborasi</h3>
             <p>Ormawa dan komunitas dapat mengajukan gagasan program bersama BEM-KM-UMLA.</p>
-            <a class="arrow-link" href="mailto:<?php echo e($emailL); ?>?subject=Pengajuan%20Kolaborasi">Ajukan kolaborasi <span>↗</span></a>
+            <a class="arrow-link" href="mailto:<?php echo e($emailL); ?>?subject=Pengajuan%20Kolaborasi">Ajukan kolaborasi <span class="arrow-icon">↗</span></a>
         </div>
     </div>
 </section>
@@ -154,7 +154,7 @@ FORMULIR ASPIRASI
             </div>
             <p class="heading-aside">
                 Setiap laporan mendapat kode tiket untuk memantau tindak lanjutnya.
-                <a class="arrow-link" href="aspirasi_cek.php">Sudah punya kode? Cek status <span>↗</span></a>
+                <a class="arrow-link" href="aspirasi_cek.php">Sudah punya kode? Cek status <span class="arrow-icon">↗</span></a>
             </p>
         </div>
 
@@ -223,7 +223,7 @@ FORMULIR ASPIRASI
 
                 <div class="form-submit">
                     <p>Setelah dikirim, Anda akan menerima kode tiket untuk memantau tindak lanjut.</p>
-                    <button type="submit" class="btn btn-dark">Kirim aspirasi <span>↗</span></button>
+                    <button type="submit" class="btn btn-dark">Kirim aspirasi <span class="arrow-icon">↗</span></button>
                 </div>
             </form>
 

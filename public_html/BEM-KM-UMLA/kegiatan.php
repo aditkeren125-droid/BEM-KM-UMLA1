@@ -166,7 +166,7 @@ include 'header.php';
                         <img class="calendar-event-poster" src="<?php echo e(url_upload($item['poster'])); ?>" alt="Poster <?php echo e($item['judul']); ?>" loading="lazy">
                     <?php endif; ?>
                     <?php if ($item['deskripsi']): ?><p><?php echo e_br($item['deskripsi']); ?></p><?php endif; ?>
-                    <a class="calendar-event-link" href="<?php echo e($baseurl); ?>/detail_kegiatan.php?id=<?php echo (int) $item['id_agenda']; ?>">Lihat detail kegiatan <span>↗</span></a>
+                    <a class="calendar-event-link" href="<?php echo e($baseurl); ?>/detail_kegiatan.php?id=<?php echo (int) $item['id_agenda']; ?>">Lihat detail kegiatan <span class="arrow-icon">↗</span></a>
                 </article>
             <?php endforeach; ?>
         </div>

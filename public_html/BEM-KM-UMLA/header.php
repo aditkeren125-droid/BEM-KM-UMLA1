@@ -37,7 +37,7 @@ $periodeAktif = setting('periode_aktif', '2026/2027');
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
     <!-- style css -->
-    <link rel="stylesheet" href="<?php echo e($baseurl); ?>/style.css?v=4" />
+    <link rel="stylesheet" href="<?php echo e($baseurl); ?>/style.css?v=5" />
 </head>
 <body>
 
@@ -50,11 +50,11 @@ $periodeAktif = setting('periode_aktif', '2026/2027');
                 <span><?php echo e($pengumuman['teks']); ?></span>
                 <?php $tautanP = tautan_aman($pengumuman['tautan']); ?>
                 <?php if ($tautanP !== ''): ?>
-                    <a href="<?php echo e($tautanP); ?>"><?php echo e($pengumuman['label_tautan'] ?: 'Selengkapnya'); ?> <span>↗</span></a>
+                    <a href="<?php echo e($tautanP); ?>"><?php echo e($pengumuman['label_tautan'] ?: 'Selengkapnya'); ?> <span class="arrow-icon">↗</span></a>
                 <?php endif; ?>
             <?php else: ?>
                 <span><b><?php echo e(strtoupper($namaKabinet)); ?></b> · BEM-KM-UMLA <?php echo e($periodeAktif); ?></span>
-                <a href="<?php echo e($baseurl); ?>/kontak.php">Hubungi kami <span>↗</span></a>
+                <a href="<?php echo e($baseurl); ?>/kontak.php">Hubungi kami <span class="arrow-icon">↗</span></a>
             <?php endif; ?>
         </div>
     </div>
@@ -80,7 +80,7 @@ $periodeAktif = setting('periode_aktif', '2026/2027');
                 <a class="<?php echo $active_page === 'kegiatan' ? 'active' : ''; ?>" href="<?php echo e($baseurl); ?>/kegiatan.php">Kegiatan</a>
                 <a class="<?php echo $active_page === 'layanan' ? 'active' : ''; ?>" href="<?php echo e($baseurl); ?>/layanan.php">Layanan Mahasiswa</a>
                 <a class="<?php echo $active_page === 'artikel' ? 'active' : ''; ?>" href="<?php echo e($baseurl); ?>/kategori.php?slug=artikel">Artikel &amp; Opini</a>
-                <a class="nav-cta" href="<?php echo e($baseurl); ?>/layanan.php#aspirasi">Sampaikan Aspirasi <span>↗</span></a>
+                <a class="nav-cta" href="<?php echo e($baseurl); ?>/layanan.php#aspirasi">Sampaikan Aspirasi <span class="arrow-icon">↗</span></a>
             </nav>
         </div>
     </header>

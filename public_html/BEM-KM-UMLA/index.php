@@ -99,8 +99,8 @@ HERO
                 menumbuhkan potensi, dan menciptakan perubahan yang berkeadilan.
             </p>
             <div class="hero-actions">
-                <a class="btn btn-primary" href="#gerak">Kenali gerakan kami <span>↗</span></a>
-                <a class="text-link light" href="<?php echo e($baseurl); ?>/kegiatan.php">Lihat agenda <span>↗</span></a>
+                <a class="btn btn-primary" href="#gerak">Kenali gerakan kami <span class="arrow-icon">↗</span></a>
+                <a class="text-link light" href="<?php echo e($baseurl); ?>/kegiatan.php">Lihat agenda <span class="arrow-icon">↗</span></a>
             </div>
         </div>
 
@@ -134,7 +134,7 @@ TENTANG KAMI
                 BEM-KM-UMLA bukan sekadar organisasi. Kami adalah ruang bertemu bagi mahasiswa yang ingin belajar,
                 menyuarakan gagasan, dan mengubah keresahan menjadi gerakan.
             </p>
-            <a class="arrow-link" href="<?php echo e($baseurl); ?>/tentang_kami.php">Selengkapnya tentang kami <span>↗</span></a>
+            <a class="arrow-link" href="<?php echo e($baseurl); ?>/tentang_kami.php">Selengkapnya tentang kami <span class="arrow-icon">↗</span></a>
         </div>
     </div>
 </section>
@@ -155,8 +155,8 @@ KABINET SATU ARAH
                 Bersinergi dalam menciptakan inovasi dan mewujudkan kesejahteraan mahasiswa.
             </p>
             <div class="hero-actions">
-                <a class="btn btn-primary" href="<?php echo e($baseurl); ?>/tentang_kami.php#visi-misi">Lihat visi &amp; misi <span>↗</span></a>
-                <a class="text-link light" href="<?php echo e($baseurl); ?>/tentang_kami.php#filosofi-logo">Filosofi logo <span>↗</span></a>
+                <a class="btn btn-primary" href="<?php echo e($baseurl); ?>/tentang_kami.php#visi-misi">Lihat visi &amp; misi <span class="arrow-icon">↗</span></a>
+                <a class="text-link light" href="<?php echo e($baseurl); ?>/tentang_kami.php#filosofi-logo">Filosofi logo <span class="arrow-icon">↗</span></a>
             </div>
         </div>
     </div>
@@ -185,7 +185,7 @@ if ($utama):
                 </div>
                 <h2><a href="<?php echo e($utama_url); ?>"><?php echo e($utama['judul']); ?></a></h2>
                 <p><?php echo e($utama['excerpt']); ?></p>
-                <a class="btn btn-dark" href="<?php echo e($utama_url); ?>">Baca selengkapnya <span>↗</span></a>
+                <a class="btn btn-dark" href="<?php echo e($utama_url); ?>">Baca selengkapnya <span class="arrow-icon">↗</span></a>
             </div>
         </article>
     </div>
@@ -202,7 +202,7 @@ STRUKTUR KABINET
                 <p class="eyebrow">STRUKTUR KABINET</p>
                 <h2>Kerja kolektif,<br><em>arah yang jelas.</em></h2>
             </div>
-            <a class="arrow-link" href="<?php echo e($baseurl); ?>/struktur.php">Lihat struktur lengkap <span>↗</span></a>
+            <a class="arrow-link" href="<?php echo e($baseurl); ?>/struktur.php">Lihat struktur lengkap <span class="arrow-icon">↗</span></a>
         </div>
 
         <div class="people-grid">
@@ -245,7 +245,7 @@ LAYANAN MAHASISWA
 
         <div class="service-grid">
             <a class="service-card service-main" href="<?php echo e($baseurl); ?>/layanan.php#aspirasi">
-                <span class="service-icon">↗</span>
+                <span class="service-icon arrow-icon">↗</span>
                 <span class="service-kicker">ADVOKASI</span>
                 <h3>Lapor Aspirasi</h3>
                 <p>Sampaikan persoalan dan aspirasi akademik maupun kemahasiswaan secara aman dan terarah.</p>
@@ -281,7 +281,7 @@ KALENDER KEGIATAN
                 <p class="eyebrow light">KALENDER KEGIATAN</p>
                 <h2>Agenda yang<br><em>menggerakkan.</em></h2>
             </div>
-            <a class="arrow-link light" href="<?php echo e($baseurl); ?>/kegiatan.php">Lihat semua kegiatan <span>↗</span></a>
+            <a class="arrow-link light" href="<?php echo e($baseurl); ?>/kegiatan.php">Lihat semua kegiatan <span class="arrow-icon">↗</span></a>
         </div>
 
         <div class="agenda-list">
@@ -315,7 +315,7 @@ KABAR TERBARU
                 <p class="eyebrow">KABAR TERBARU</p>
                 <h2>Cerita dari<br><em>ruang gerak kami.</em></h2>
             </div>
-            <a class="arrow-link" href="<?php echo e($baseurl); ?>/kategori.php?slug=artikel">Semua artikel <span>↗</span></a>
+            <a class="arrow-link" href="<?php echo e($baseurl); ?>/kategori.php?slug=artikel">Semua artikel <span class="arrow-icon">↗</span></a>
         </div>
 
         <div class="news-grid">
@@ -340,7 +340,7 @@ KABAR TERBARU
                         </div>
                         <h3><a href="<?php echo e($post_url); ?>"><?php echo e($post['judul']); ?></a></h3>
                         <p><?php echo e($post['excerpt']); ?></p>
-                        <a class="read-more" href="<?php echo e($post_url); ?>">Baca selengkapnya <span>↗</span></a>
+                        <a class="read-more" href="<?php echo e($post_url); ?>">Baca selengkapnya <span class="arrow-icon">↗</span></a>
                     </div>
                 </article>
             <?php endforeach; ?>
@@ -356,7 +356,7 @@ FAQ
         <div>
             <p class="eyebrow">PERTANYAAN UMUM</p>
             <h2>Punya pertanyaan?<br><em>Kami siap menjawab.</em></h2>
-            <a class="btn btn-dark" href="<?php echo e($baseurl); ?>/kontak.php">Hubungi kami <span>↗</span></a>
+            <a class="btn btn-dark" href="<?php echo e($baseurl); ?>/kontak.php">Hubungi kami <span class="arrow-icon">↗</span></a>
         </div>
 
         <div class="faq-list">

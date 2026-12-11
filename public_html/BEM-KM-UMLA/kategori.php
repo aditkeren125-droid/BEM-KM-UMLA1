@@ -24,7 +24,7 @@ if (!$kategori) {
 // ==========================================
 // Variabel untuk header.php
 // ==========================================
-$active_page = 'kategori-' . $kategori['slug'];
+$active_page = 'artikel';
 $page_title  = 'Kategori: ' . $kategori['nama_term'];
 $breadcrumb  = [
     'Home' => 'index.php',
@@ -71,74 +71,71 @@ if (!function_exists('formatTanggalIndo')) {
 }
 ?>
 
+<section class="page-hero article-page-hero">
+    <div class="container">
+        <p class="eyebrow">ARTIKEL &amp; OPINI</p>
+        <h1><?php echo htmlspecialchars($kategori['nama_term']); ?></h1>
+        <?php if (!empty($kategori['deskripsi'])): ?>
+            <p><?php echo htmlspecialchars($kategori['deskripsi']); ?></p>
+        <?php else: ?>
+            <p>Kumpulan tulisan dan gagasan terbaru dari BEM-KM-UMLA.</p>
+        <?php endif; ?>
+        <span class="article-count"><?php echo $totalPost; ?> artikel ditemukan</span>
+    </div>
+</section>
 
-<div class="row g-4">
-
-    <div class="col-lg-8">
-
-        <div class="mb-4">
-            <h1 class="h3 mb-1"><i class="fas fa-folder-open me-2" style="color:var(--bs-primary);"></i><?php echo htmlspecialchars($kategori['nama_term']); ?></h1>
-            <?php if (!empty($kategori['deskripsi'])): ?>
-                <p class="text-muted"><?php echo htmlspecialchars($kategori['deskripsi']); ?></p>
-            <?php endif; ?>
-            <p class="text-muted small mb-0"><?php echo $totalPost; ?> berita ditemukan</p>
-        </div>
-
-        <div class="row g-3">
-            <?php if ($resultPost && $resultPost->num_rows > 0): ?>
-                <?php while ($post = $resultPost->fetch_assoc()): ?>
-                    <div class="col-md-6">
-                        <div class="post-card">
-                            <div class="post-img">
-                                <img src="<?php echo !empty($post['gambar']) ? $baseurl . '/uploads/' . htmlspecialchars($post['gambar']) : 'https://via.placeholder.com/400x250'; ?>" alt="<?php echo htmlspecialchars($post['judul']); ?>" />
+<section class="section article-category-section">
+    <div class="container article-category-layout">
+        <div class="article-category-main">
+            <div class="article-grid">
+                <?php if ($resultPost && $resultPost->num_rows > 0): ?>
+                    <?php while ($post = $resultPost->fetch_assoc()):
+                        $gambarArtikel = !empty($post['gambar'])
+                            ? $baseurl . '/uploads/' . htmlspecialchars($post['gambar'])
+                            : $baseurl . '/logo.png';
+                    ?>
+                        <article class="post-card">
+                            <a class="post-img" href="<?php echo $baseurl; ?>/detail_berita.php?slug=<?php echo urlencode($post['slug']); ?>">
+                                <img src="<?php echo $gambarArtikel; ?>" alt="<?php echo htmlspecialchars($post['judul']); ?>" loading="lazy" />
                                 <span class="badge-category"><?php echo htmlspecialchars($kategori['nama_term']); ?></span>
-                            </div>
+                            </a>
                             <div class="post-body">
-                                <h3 class="post-title"><a href="detail_berita.php?slug=<?php echo urlencode($post['slug']); ?>"><?php echo htmlspecialchars($post['judul']); ?></a></h3>
+                                <h2 class="post-title"><a href="<?php echo $baseurl; ?>/detail_berita.php?slug=<?php echo urlencode($post['slug']); ?>"><?php echo htmlspecialchars($post['judul']); ?></a></h2>
                                 <?php if (!empty($post['excerpt'])): ?>
                                     <p class="post-excerpt"><?php echo htmlspecialchars($post['excerpt']); ?></p>
                                 <?php endif; ?>
                                 <div class="post-meta">
-                                    <i class="far fa-user"></i> <?php echo htmlspecialchars($post['username'] ?? 'Unknown'); ?>
-                                    <span class="separator">|</span>
-                                    <i class="far fa-calendar-alt"></i> <?php echo formatTanggalIndo($post['published_at']); ?>
-                                    <span class="separator">|</span>
-                                    <i class="far fa-eye"></i> <?php echo number_format($post['views'], 0, ',', '.'); ?>
+                                    <span><?php echo htmlspecialchars($post['username'] ?? 'Redaksi'); ?></span>
+                                    <i aria-hidden="true"></i>
+                                    <time datetime="<?php echo htmlspecialchars($post['published_at']); ?>"><?php echo formatTanggalIndo($post['published_at']); ?></time>
+                                    <i aria-hidden="true"></i>
+                                    <span><?php echo number_format($post['views'], 0, ',', '.'); ?> dibaca</span>
                                 </div>
                             </div>
-                        </div>
+                        </article>
+                    <?php endwhile; ?>
+                <?php else: ?>
+                    <div class="article-empty">
+                        <p>Belum ada artikel dalam kategori ini.</p>
+                        <a class="text-action" href="<?php echo $baseurl; ?>/index.php">Kembali ke beranda</a>
                     </div>
-                <?php endwhile; ?>
-            <?php else: ?>
-                <div class="col-12">
-                    <p class="text-muted text-center py-4">Belum ada berita dalam kategori ini.</p>
-                </div>
+                <?php endif; ?>
+            </div>
+
+            <?php if ($totalHalaman > 1): ?>
+                <nav aria-label="Navigasi halaman artikel" class="article-pagination">
+                    <a class="page-link <?php echo $halaman <= 1 ? 'disabled' : ''; ?>" href="?slug=<?php echo urlencode($slug); ?>&page=<?php echo max(1, $halaman - 1); ?>" aria-label="Halaman sebelumnya">&larr; Sebelumnya</a>
+                    <?php for ($i = 1; $i <= $totalHalaman; $i++): ?>
+                        <a class="page-link <?php echo $i === $halaman ? 'active' : ''; ?>" href="?slug=<?php echo urlencode($slug); ?>&page=<?php echo $i; ?>" <?php echo $i === $halaman ? 'aria-current="page"' : ''; ?>><?php echo $i; ?></a>
+                    <?php endfor; ?>
+                    <a class="page-link <?php echo $halaman >= $totalHalaman ? 'disabled' : ''; ?>" href="?slug=<?php echo urlencode($slug); ?>&page=<?php echo min($totalHalaman, $halaman + 1); ?>" aria-label="Halaman berikutnya">Berikutnya &rarr;</a>
+                </nav>
             <?php endif; ?>
         </div>
 
-        <?php if ($totalHalaman > 1): ?>
-            <nav aria-label="Page navigation" class="mt-3">
-                <ul class="pagination pagination-custom justify-content-center">
-                    <li class="page-item <?php echo $halaman <= 1 ? 'disabled' : ''; ?>">
-                        <a class="page-link" href="?slug=<?php echo urlencode($slug); ?>&page=<?php echo max(1, $halaman - 1); ?>" aria-label="Halaman sebelumnya">Sebelumnya</a>
-                    </li>
-                    <?php for ($i = 1; $i <= $totalHalaman; $i++): ?>
-                        <li class="page-item <?php echo $i === $halaman ? 'active' : ''; ?>">
-                            <a class="page-link" href="?slug=<?php echo urlencode($slug); ?>&page=<?php echo $i; ?>"><?php echo $i; ?></a>
-                        </li>
-                    <?php endfor; ?>
-                    <li class="page-item <?php echo $halaman >= $totalHalaman ? 'disabled' : ''; ?>">
-                        <a class="page-link" href="?slug=<?php echo urlencode($slug); ?>&page=<?php echo min($totalHalaman, $halaman + 1); ?>" aria-label="Halaman berikutnya">Berikutnya</a>
-                    </li>
-                </ul>
-            </nav>
-        <?php endif; ?>
-
+        <?php include 'sidebar.php'; ?>
     </div>
-
-    <?php include 'sidebar.php'; ?>
-
-</div>
+</section>
 
 <?php
 include 'footer.php';

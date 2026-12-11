@@ -1250,7 +1250,7 @@ h2 {
 .calendar-month-nav {
     display: flex;
     flex-shrink: 0;
-    gap: 9px;
+    gap: 8px;
     border: 0;
     padding: 0;
 }
@@ -1258,19 +1258,24 @@ h2 {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 6px 8px;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
+    gap: 5px;
+    min-height: 36px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.035);
     color: #fff;
     font: 600 12px/1.2 var(--sans);
     text-decoration: none;
-    transition: background-color 180ms ease, color 180ms ease;
+    white-space: nowrap;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
 .calendar-month-nav a:hover,
 .calendar-month-nav a:focus-visible {
+    border-color: var(--yellow);
     background: var(--ink);
     color: var(--yellow);
+    transform: translateY(-1px);
 }
 .calendar-filter {
     display: flex;
@@ -1543,6 +1548,15 @@ button.calendar-day:focus-visible {
     }
     .calendar-month-nav {
         gap: 6px;
+    }
+    .calendar-month-nav a {
+        min-width: 36px;
+        min-height: 36px;
+        padding: 8px;
+        font-size: 0;
+    }
+    .calendar-month-nav a span {
+        font-size: 16px;
     }
     .calendar-filter {
         display: grid;

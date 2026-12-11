@@ -82,8 +82,8 @@ include 'header.php';
                         <h2><?php echo e($monthLabel); ?> <span><?php echo e($yearLabel); ?></span></h2>
                     </div>
                     <nav class="calendar-month-nav" aria-label="Navigasi bulan">
-                        <a href="?<?php echo e(http_build_query(['bulan' => $previousMonth, 'kategori' => $selectedCategory])); ?>" aria-label="Bulan sebelumnya">Sebelum</a>
-                        <a href="?<?php echo e(http_build_query(['bulan' => $followingMonth, 'kategori' => $selectedCategory])); ?>" aria-label="Bulan berikutnya">Berikut</a>
+                        <a href="?<?php echo e(http_build_query(['bulan' => $previousMonth, 'kategori' => $selectedCategory])); ?>" aria-label="Bulan sebelumnya"><span aria-hidden="true">&larr;</span> Sebelumnya</a>
+                        <a href="?<?php echo e(http_build_query(['bulan' => $followingMonth, 'kategori' => $selectedCategory])); ?>" aria-label="Bulan berikutnya">Berikutnya <span aria-hidden="true">&rarr;</span></a>
                     </nav>
                 </div>
 

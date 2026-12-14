@@ -37,7 +37,7 @@ $periodeAktif = setting('periode_aktif', '2026/2027');
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
     <!-- style css -->
-    <link rel="stylesheet" href="<?php echo e($baseurl); ?>/style.css?v=9" />
+    <link rel="stylesheet" href="<?php echo e($baseurl); ?>/style.css?v=10" />
 </head>
 <body>
 
@@ -78,9 +78,9 @@ $periodeAktif = setting('periode_aktif', '2026/2027');
                 <a class="<?php echo $active_page === 'home' ? 'active' : ''; ?>" href="<?php echo e($baseurl); ?>/index.php">Beranda</a>
                 <a class="<?php echo $active_page === 'tentang' ? 'active' : ''; ?>" href="<?php echo e($baseurl); ?>/tentang_kami.php">Tentang Kami</a>
                 <a class="<?php echo $active_page === 'kegiatan' ? 'active' : ''; ?>" href="<?php echo e($baseurl); ?>/kegiatan.php">Kegiatan</a>
-                <a class="<?php echo $active_page === 'layanan' ? 'active' : ''; ?>" href="<?php echo e($baseurl); ?>/layanan.php">Layanan Mahasiswa</a>
+                <a class="<?php echo $active_page === 'layanan' ? 'active' : ''; ?>" href="<?php echo e($baseurl); ?>/layanan.php">LaporPres</a>
                 <a class="<?php echo $active_page === 'artikel' ? 'active' : ''; ?>" href="<?php echo e($baseurl); ?>/kategori.php?slug=artikel">Artikel &amp; Opini</a>
-                <a class="nav-cta" href="<?php echo e($baseurl); ?>/layanan.php#aspirasi">Sampaikan Aspirasi</a>
+                <a class="nav-cta" href="<?php echo e($baseurl); ?>/layanan.php#aspirasi">LaporPres</a>
             </nav>
         </div>
     </header>

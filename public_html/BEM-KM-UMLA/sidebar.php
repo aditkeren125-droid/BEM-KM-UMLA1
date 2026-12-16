@@ -12,7 +12,7 @@ index.php, detail_berita.php, kategori.php, tag.php, pencarian.php)
                 <input type="text" name="q" class="form-control" placeholder="Kata kunci..." style="font-size:13px;"
                        value="<?php echo isset($_GET['q']) ? htmlspecialchars($_GET['q']) : ''; ?>" />
                 <button class="btn btn-primary" type="submit" style="font-size:13px; background:var(--bs-primary); border-color:var(--bs-primary);">
-                    <i class="fas fa-search"></i>
+                    Cari
                 </button>
             </div>
         </form>

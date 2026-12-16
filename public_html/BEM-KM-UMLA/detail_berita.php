@@ -233,226 +233,195 @@ if (!function_exists('formatTanggalIndo')) {
 }
 ?>
 
-<div class="row g-4">
+<section class="section article-category-section article-detail-section">
+    <div class="container">
 
-    <div class="col-lg-8">
-
-        <article>
+        <!-- Breadcrumb -->
+        <nav class="crumb" aria-label="Breadcrumb">
+            <a href="<?php echo e($baseurl); ?>/index.php">Beranda</a>
+            <span>/</span>
+            <a href="<?php echo e($baseurl); ?>/kategori.php?slug=artikel">Artikel &amp; Opini</a>
             <?php if ($post['nama_kategori']): ?>
-                <a href="kategori.php?slug=<?php echo urlencode($post['slug_kategori']); ?>" class="badge-category d-inline-block mb-2" style="text-decoration:none;">
-                    <?php echo htmlspecialchars($post['nama_kategori']); ?>
-                </a>
+                <span>/</span>
+                <a href="<?php echo e($baseurl); ?>/kategori.php?slug=<?php echo urlencode($post['slug_kategori']); ?>"><?php echo e($post['nama_kategori']); ?></a>
             <?php endif; ?>
+        </nav>
 
-            <h1 class="h3 fw-bold mb-3"><?php echo htmlspecialchars($post['judul']); ?></h1>
+        <div class="article-category-layout">
+            <div class="article-category-main">
 
-            <div class="text-muted small mb-3">
-                <i class="far fa-user"></i> <?php echo htmlspecialchars($post['username'] ?? 'Unknown'); ?>
-                <span class="separator mx-1">|</span>
-                <i class="far fa-calendar-alt"></i> <?php echo formatTanggalIndo($post['published_at']); ?>
-                <span class="separator mx-1">|</span>
-                <i class="far fa-eye"></i> <?php echo number_format($post['views'], 0, ',', '.'); ?> views
-            </div>
+                <article class="artikel">
+                    <header class="artikel-head">
+                        <?php if ($post['nama_kategori']): ?>
+                            <a class="artikel-kategori" href="<?php echo e($baseurl); ?>/kategori.php?slug=<?php echo urlencode($post['slug_kategori']); ?>">
+                                <?php echo e($post['nama_kategori']); ?>
+                            </a>
+                        <?php endif; ?>
 
-            <?php if (!empty($post['gambar'])): ?>
-                <img src="<?php echo $baseurl; ?>/uploads/<?php echo htmlspecialchars($post['gambar']); ?>" class="img-fluid rounded mb-4 w-100" alt="<?php echo htmlspecialchars($post['judul']); ?>">
-            <?php endif; ?>
+                        <h1><?php echo e($post['judul']); ?></h1>
 
-            <div class="mb-4" style="line-height:1.8; font-size:15px;">
-                <?php
-                // Pecah konten jadi paragraf (baris kosong sebagai pemisah, fallback ke per-baris
-                // kalau penulis tidak pakai baris kosong sama sekali), lalu sisipkan box "Baca Juga"
-                // di tengah-tengah, supaya tidak muncul di paling atas atau paling bawah artikel.
-                $kontenMentah = trim($post['konten']);
-                $paragraf = preg_split('/\n\s*\n/', $kontenMentah);
-                if (count($paragraf) < 2) {
-                    // Penulis tidak pakai baris kosong -> pecah per baris tunggal sebagai fallback
-                    $paragraf = preg_split('/\n/', $kontenMentah);
-                }
-                $paragraf = array_values(array_filter($paragraf, fn($p) => trim($p) !== ''));
+                        <?php if (!empty($post['excerpt'])): ?>
+                            <p class="artikel-lead"><?php echo e($post['excerpt']); ?></p>
+                        <?php endif; ?>
 
-                $totalParagraf = count($paragraf);
-                // Titik sisip: tengah artikel, tapi minimal setelah paragraf ke-2,
-                // dan hanya disisipkan kalau artikel cukup panjang (>= 4 paragraf) supaya tidak terasa dipaksakan
-                $titikSisip = $totalParagraf >= 4 ? (int) floor($totalParagraf / 2) : null;
-
-                foreach ($paragraf as $index => $p) {
-                    echo '<p>' . nl2br(htmlspecialchars(trim($p))) . '</p>';
-
-                    if ($titikSisip !== null && $index === $titikSisip - 1 && !empty($daftarBacaJuga)):
-                        ?>
-                        <div class="my-4 p-3" style="background:#f8f9fa; border-left:4px solid var(--bs-primary); border-radius:4px;">
-                            <div class="fw-bold mb-2" style="color:var(--bs-primary); font-size:14px;">
-                                <i class="fas fa-newspaper me-1"></i> Baca Juga
-                            </div>
-                            <ul class="mb-0 ps-3" style="font-size:14px;">
-                                <?php foreach ($daftarBacaJuga as $terkait): ?>
-                                    <li class="mb-1">
-                                        <a href="detail_berita.php?slug=<?php echo urlencode($terkait['slug']); ?>">
-                                            <?php echo htmlspecialchars($terkait['judul']); ?>
-                                        </a>
-                                    </li>
-                                <?php endforeach; ?>
-                            </ul>
+                        <div class="artikel-meta">
+                            <span>Oleh <strong><?php echo e($post['username'] ?? 'Redaksi'); ?></strong></span>
+                            <i aria-hidden="true"></i>
+                            <time datetime="<?php echo e($post['published_at']); ?>"><?php echo formatTanggalIndo($post['published_at']); ?> WIB</time>
+                            <i aria-hidden="true"></i>
+                            <span><?php echo number_format($post['views'], 0, ',', '.'); ?> dibaca</span>
+                            <i aria-hidden="true"></i>
+                            <span><?php echo $totalKomentar; ?> komentar</span>
                         </div>
-                        <?php
-                    endif;
-                }
-                ?>
-            </div>
+                    </header>
 
-            <?php if ($titikSisip === null && !empty($daftarBacaJuga)): ?>
-                <!-- Artikel terlalu pendek untuk disisipi di tengah -> tampilkan di bawah konten sebagai gantinya -->
-                <div class="my-4 p-3" style="background:#f8f9fa; border-left:4px solid var(--bs-primary); border-radius:4px;">
-                    <div class="fw-bold mb-2" style="color:var(--bs-primary); font-size:14px;">
-                        <i class="fas fa-newspaper me-1"></i> Baca Juga
-                    </div>
-                    <ul class="mb-0 ps-3" style="font-size:14px;">
-                        <?php foreach ($daftarBacaJuga as $terkait): ?>
-                            <li class="mb-1">
-                                <a href="detail_berita.php?slug=<?php echo urlencode($terkait['slug']); ?>">
-                                    <?php echo htmlspecialchars($terkait['judul']); ?>
-                                </a>
-                            </li>
-                        <?php endforeach; ?>
-                    </ul>
-                </div>
-            <?php endif; ?>
+                    <?php if (!empty($post['gambar'])): ?>
+                        <figure class="artikel-gambar">
+                            <img src="<?php echo e($baseurl); ?>/uploads/<?php echo e($post['gambar']); ?>" alt="<?php echo e($post['judul']); ?>">
+                        </figure>
+                    <?php endif; ?>
 
-            <?php if (!empty($daftarTag)): ?>
-                <div class="tag-cloud mb-4">
-                    <?php foreach ($daftarTag as $tag): ?>
-                        <a href="tag.php?slug=<?php echo urlencode($tag['slug']); ?>"><?php echo htmlspecialchars($tag['nama_term']); ?></a>
-                    <?php endforeach; ?>
-                </div>
-            <?php endif; ?>
-
-            <!-- ===== LIKE / DISLIKE (localStorage, key: like-bemkmumla) + SHARE ===== -->
-            <?php
-            $urlArtikelLengkap = $baseurl . '/detail_berita.php?slug=' . urlencode($slug);
-            $judulUntukShare   = rawurlencode($post['judul']);
-            $urlUntukShare     = rawurlencode($urlArtikelLengkap);
-            ?>
-            <div id="bagian-like" class="d-flex align-items-center flex-wrap gap-3 py-3 border-top border-bottom mb-4" data-id-post="<?php echo $id_post; ?>">
-                <button type="button" id="btnLike" class="btn btn-sm btn-outline-secondary">
-                    <i class="fas fa-thumbs-up"></i> Suka (<span id="countLike">0</span>)
-                </button>
-                <button type="button" id="btnDislike" class="btn btn-sm btn-outline-secondary">
-                    <i class="fas fa-thumbs-down"></i> Tidak Suka (<span id="countDislike">0</span>)
-                </button>
-
-                <div class="d-flex align-items-center gap-2 ms-md-auto">
-                    <span class="text-muted small me-1">Bagikan:</span>
-
-                    <a href="https://wa.me/?text=<?php echo $judulUntukShare; ?>%20<?php echo $urlUntukShare; ?>"
-                       target="_blank" rel="noopener" class="btn btn-sm btn-outline-success" title="Bagikan ke WhatsApp">
-                        <i class="fab fa-whatsapp"></i>
-                    </a>
-
-                    <a href="https://www.facebook.com/sharer/sharer.php?u=<?php echo $urlUntukShare; ?>"
-                       target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary" title="Bagikan ke Facebook">
-                        <i class="fab fa-facebook-f"></i>
-                    </a>
-
-                    <a href="https://twitter.com/intent/tweet?text=<?php echo $judulUntukShare; ?>&url=<?php echo $urlUntukShare; ?>"
-                       target="_blank" rel="noopener" class="btn btn-sm btn-outline-dark" title="Bagikan ke Twitter/X">
-                        <i class="fab fa-twitter"></i>
-                    </a>
-
-                    <a href="https://t.me/share/url?url=<?php echo $urlUntukShare; ?>&text=<?php echo $judulUntukShare; ?>"
-                       target="_blank" rel="noopener" class="btn btn-sm btn-outline-info" title="Bagikan ke Telegram">
-                        <i class="fab fa-telegram-plane"></i>
-                    </a>
-
-                    <button type="button" class="btn btn-sm btn-outline-secondary" id="btnSalinLink"
-                            data-url="<?php echo htmlspecialchars($urlArtikelLengkap); ?>" title="Salin Link">
-                        <i class="fas fa-link"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- ===== KOMENTAR ===== -->
-            <div id="komentar">
-                <h5 class="fw-bold mb-3"><i class="far fa-comments me-2"></i>Komentar (<?php echo $totalKomentar; ?>)</h5>
-
-                <?php if ($suksesKomentar): ?>
-                    <div class="alert alert-success">
-                        <i class="fas fa-check-circle"></i> Komentar berhasil dikirim, menunggu moderasi sebelum tampil.
-                    </div>
-                <?php endif; ?>
-
-                <?php if (!empty($errorsKomentar)): ?>
-                    <div class="alert alert-danger">
-                        <ul class="mb-0">
-                            <?php foreach ($errorsKomentar as $e): ?>
-                                <li><?php echo htmlspecialchars($e); ?></li>
-                            <?php endforeach; ?>
-                        </ul>
-                    </div>
-                <?php endif; ?>
-
-                <!-- Daftar komentar -->
-                <?php if (!empty($semuaKomentarUtama)): ?>
-                    <?php foreach ($semuaKomentarUtama as $komentar): ?>
-                        <div class="border rounded p-3 mb-3">
-                            <div class="d-flex justify-content-between">
-                                <strong><?php echo htmlspecialchars($komentar['nama']); ?></strong>
-                                <span class="text-muted small"><?php echo formatTanggalIndo($komentar['created_at']); ?></span>
-                            </div>
-                            <p class="mb-2 mt-1"><?php echo nl2br(htmlspecialchars($komentar['konten'])); ?></p>
-                            <button type="button" class="btn btn-sm btn-link p-0" onclick="toggleBalas(<?php echo (int) $komentar['id_komentar']; ?>)">
-                                <i class="fas fa-reply"></i> Balas
-                            </button>
-
-                            <!-- Form balas, disembunyikan by default -->
-                            <div id="formBalas<?php echo (int) $komentar['id_komentar']; ?>" class="mt-2" style="display:none;">
-                                <?php include 'form_komentar.php'; ?>
-                            </div>
-
-                            <!-- Balasan -->
-                            <?php
-                            $stmtBalasan->bind_param('i', $komentar['id_komentar']);
-                            $stmtBalasan->execute();
-                            $resultBalasan = $stmtBalasan->get_result();
-                            ?>
-                            <?php if ($resultBalasan->num_rows > 0): ?>
-                                <div class="ms-4 mt-3 border-start ps-3">
-                                    <?php while ($balasan = $resultBalasan->fetch_assoc()): ?>
-                                        <div class="mb-2">
-                                            <div class="d-flex justify-content-between">
-                                                <strong class="small"><?php echo htmlspecialchars($balasan['nama']); ?></strong>
-                                                <span class="text-muted small"><?php echo formatTanggalIndo($balasan['created_at']); ?></span>
-                                            </div>
-                                            <p class="mb-0 small"><?php echo nl2br(htmlspecialchars($balasan['konten'])); ?></p>
-                                        </div>
-                                    <?php endwhile; ?>
-                                </div>
-                            <?php endif; ?>
-                        </div>
-                    <?php endforeach; ?>
-                <?php else: ?>
-                    <p class="text-muted">Belum ada komentar. Jadilah yang pertama berkomentar!</p>
-                <?php endif; ?>
-
-                <!-- Form komentar baru (parent_id kosong = komentar utama) -->
-                <div class="border rounded p-3 mt-4">
-                    <h6 class="fw-bold mb-3">Tulis Komentar</h6>
                     <?php
-                    // PENTING: $komentar masih menyimpan nilai terakhir dari foreach
-                    // di atas kalau tidak di-unset -> form ini bisa salah dikira form balasan.
-                    unset($komentar);
-                    $parent_id_form = null;
-                    include 'form_komentar.php';
+                    // Kotak "Baca Juga" dipakai di tengah artikel (atau di bawah bila artikel pendek)
+                    $kotakBacaJuga = function () use ($daftarBacaJuga, $baseurl) {
+                        if (empty($daftarBacaJuga)) return;
+                        echo '<aside class="baca-juga"><strong>Baca juga</strong><ul>';
+                        foreach ($daftarBacaJuga as $terkait) {
+                            echo '<li><a href="' . e($baseurl) . '/detail_berita.php?slug=' . urlencode($terkait['slug']) . '">' . e($terkait['judul']) . '</a></li>';
+                        }
+                        echo '</ul></aside>';
+                    };
                     ?>
-                </div>
+
+                    <div class="artikel-isi">
+                        <?php
+                        // Pecah konten jadi paragraf (baris kosong sebagai pemisah, fallback per baris)
+                        $kontenMentah = trim($post['konten']);
+                        $paragraf = preg_split('/\n\s*\n/', $kontenMentah);
+                        if (count($paragraf) < 2) {
+                            $paragraf = preg_split('/\n/', $kontenMentah);
+                        }
+                        $paragraf = array_values(array_filter($paragraf, fn($p) => trim($p) !== ''));
+
+                        $totalParagraf = count($paragraf);
+                        $titikSisip = $totalParagraf >= 4 ? (int) floor($totalParagraf / 2) : null;
+
+                        foreach ($paragraf as $index => $p) {
+                            echo '<p>' . nl2br(e(trim($p))) . '</p>';
+                            if ($titikSisip !== null && $index === $titikSisip - 1) {
+                                $kotakBacaJuga();
+                            }
+                        }
+                        if ($titikSisip === null) {
+                            $kotakBacaJuga();
+                        }
+                        ?>
+                    </div>
+
+                    <?php if (!empty($daftarTag)): ?>
+                        <div class="tag-cloud artikel-tag">
+                            <?php foreach ($daftarTag as $tag): ?>
+                                <a href="<?php echo e($baseurl); ?>/tag.php?slug=<?php echo urlencode($tag['slug']); ?>">#<?php echo e($tag['nama_term']); ?></a>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
+
+                    <!-- ===== LIKE / DISLIKE (localStorage, key: like-bemkmumla) + SHARE ===== -->
+                    <?php
+                    $urlArtikelLengkap = $baseurl . '/detail_berita.php?slug=' . urlencode($slug);
+                    $judulUntukShare   = rawurlencode($post['judul']);
+                    $urlUntukShare     = rawurlencode($urlArtikelLengkap);
+                    ?>
+                    <div id="bagian-like" class="artikel-aksi" data-id-post="<?php echo $id_post; ?>">
+                        <div class="aksi-vote">
+                            <button type="button" id="btnLike" class="chip-btn">Suka (<span id="countLike">0</span>)</button>
+                            <button type="button" id="btnDislike" class="chip-btn">Tidak suka (<span id="countDislike">0</span>)</button>
+                        </div>
+                        <div class="aksi-share">
+                            <span>Bagikan:</span>
+                            <a class="chip-btn" target="_blank" rel="noopener" href="https://wa.me/?text=<?php echo $judulUntukShare; ?>%20<?php echo $urlUntukShare; ?>">WhatsApp</a>
+                            <a class="chip-btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=<?php echo $urlUntukShare; ?>">Facebook</a>
+                            <a class="chip-btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=<?php echo $judulUntukShare; ?>&amp;url=<?php echo $urlUntukShare; ?>">X</a>
+                            <a class="chip-btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=<?php echo $urlUntukShare; ?>&amp;text=<?php echo $judulUntukShare; ?>">Telegram</a>
+                            <button type="button" class="chip-btn" id="btnSalinLink" data-url="<?php echo e($urlArtikelLengkap); ?>">Salin tautan</button>
+                        </div>
+                    </div>
+
+                    <!-- ===== KOMENTAR ===== -->
+                    <section id="komentar" class="komentar">
+                        <h2>Komentar (<?php echo $totalKomentar; ?>)</h2>
+
+                        <?php if ($suksesKomentar): ?>
+                            <div class="notice notice-ok">Komentar berhasil dikirim, menunggu moderasi sebelum tampil.</div>
+                        <?php endif; ?>
+
+                        <?php if (!empty($errorsKomentar)): ?>
+                            <div class="notice notice-err">
+                                <ul>
+                                    <?php foreach ($errorsKomentar as $err): ?>
+                                        <li><?php echo e($err); ?></li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </div>
+                        <?php endif; ?>
+
+                        <?php if (!empty($semuaKomentarUtama)): ?>
+                            <?php foreach ($semuaKomentarUtama as $komentar): ?>
+                                <div class="komentar-item">
+                                    <div class="komentar-head">
+                                        <strong><?php echo e($komentar['nama']); ?></strong>
+                                        <span><?php echo formatTanggalIndo($komentar['created_at']); ?></span>
+                                    </div>
+                                    <p><?php echo nl2br(e($komentar['konten'])); ?></p>
+                                    <button type="button" class="link-btn" onclick="toggleBalas(<?php echo (int) $komentar['id_komentar']; ?>)">Balas</button>
+
+                                    <div id="formBalas<?php echo (int) $komentar['id_komentar']; ?>" class="form-balas" style="display:none;">
+                                        <?php include 'form_komentar.php'; ?>
+                                    </div>
+
+                                    <?php
+                                    $stmtBalasan->bind_param('i', $komentar['id_komentar']);
+                                    $stmtBalasan->execute();
+                                    $resultBalasan = $stmtBalasan->get_result();
+                                    ?>
+                                    <?php if ($resultBalasan->num_rows > 0): ?>
+                                        <div class="balasan-list">
+                                            <?php while ($balasan = $resultBalasan->fetch_assoc()): ?>
+                                                <div class="balasan">
+                                                    <div class="komentar-head">
+                                                        <strong><?php echo e($balasan['nama']); ?></strong>
+                                                        <span><?php echo formatTanggalIndo($balasan['created_at']); ?></span>
+                                                    </div>
+                                                    <p><?php echo nl2br(e($balasan['konten'])); ?></p>
+                                                </div>
+                                            <?php endwhile; ?>
+                                        </div>
+                                    <?php endif; ?>
+                                </div>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <p class="empty-note">Belum ada komentar. Jadilah yang pertama berkomentar!</p>
+                        <?php endif; ?>
+
+                        <div class="komentar-form-box">
+                            <h3>Tulis komentar</h3>
+                            <?php
+                            // $komentar masih menyimpan nilai terakhir foreach -> di-unset supaya
+                            // form ini tidak salah dikira form balasan.
+                            unset($komentar);
+                            $parent_id_form = null;
+                            include 'form_komentar.php';
+                            ?>
+                        </div>
+                    </section>
+                </article>
+
             </div>
 
-        </article>
+            <?php include 'sidebar.php'; ?>
+        </div>
     </div>
-
-    <?php include 'sidebar.php'; ?>
-
-</div>
+</section>
 
 <script>
     function toggleBalas(idKomentar) {
@@ -465,12 +434,11 @@ if (!function_exists('formatTanggalIndo')) {
     if (btnSalinLink) {
         btnSalinLink.addEventListener('click', function () {
             const url = this.dataset.url;
-            const iconEl = this.querySelector('i');
-            const iconAsli = iconEl.className;
+            const teksAsli = this.textContent;
 
             function tampilkanSukses() {
-                iconEl.className = 'fas fa-check';
-                setTimeout(() => { iconEl.className = iconAsli; }, 1500);
+                btnSalinLink.textContent = 'Tersalin!';
+                setTimeout(() => { btnSalinLink.textContent = teksAsli; }, 1500);
             }
 
             if (navigator.clipboard && window.isSecureContext) {
@@ -536,11 +504,8 @@ if (!function_exists('formatTanggalIndo')) {
             countLikeEl.textContent = dataPost.likes;
             countDislikeEl.textContent = dataPost.dislikes;
 
-            btnLike.classList.toggle('btn-primary', dataPost.vote === 'like');
-            btnLike.classList.toggle('btn-outline-secondary', dataPost.vote !== 'like');
-
-            btnDislike.classList.toggle('btn-danger', dataPost.vote === 'dislike');
-            btnDislike.classList.toggle('btn-outline-secondary', dataPost.vote !== 'dislike');
+            btnLike.classList.toggle('is-active', dataPost.vote === 'like');
+            btnDislike.classList.toggle('is-active', dataPost.vote === 'dislike');
         }
 
         function vote(tipe) {

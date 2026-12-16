@@ -37,6 +37,57 @@ $isPostRequest = $_SERVER['REQUEST_METHOD'] === 'POST';
 
 const MAKS_UKURAN_GAMBAR = 300 * 1024; // 300 KB
 
+// ==========================================
+// UPLOAD GAMBAR ARTIKEL (maks 300 KB, disimpan ke folder uploads/ di ROOT situs)
+// ==========================================
+if (!function_exists('bem_upload_gambar_artikel')) {
+    function bem_upload_gambar_artikel(array $f): array
+    {
+        $kode = (int) ($f['error'] ?? UPLOAD_ERR_NO_FILE);
+
+        if ($kode === UPLOAD_ERR_INI_SIZE || $kode === UPLOAD_ERR_FORM_SIZE || (int) ($f['size'] ?? 0) > MAKS_UKURAN_GAMBAR) {
+            return ['ok' => false, 'error' => 'Ukuran gambar melebihi batas maksimal 300 KB.'];
+        }
+        if ($kode !== UPLOAD_ERR_OK) {
+            return ['ok' => false, 'error' => 'Terjadi kesalahan saat mengunggah gambar (kode ' . $kode . ').'];
+        }
+
+        // Cek isi file yang sebenarnya (bukan hanya ekstensi)
+        $info = @getimagesize($f['tmp_name']);
+        $peta = [
+            IMAGETYPE_JPEG => ['image/jpeg', 'jpg'],
+            IMAGETYPE_PNG  => ['image/png',  'png'],
+            IMAGETYPE_WEBP => ['image/webp', 'webp'],
+        ];
+        if (!$info || !isset($peta[$info[2]])) {
+            return ['ok' => false, 'error' => 'Format gambar harus JPG, PNG, atau WEBP.'];
+        }
+
+        // Folder uploads ada di root situs (sejajar index.php), BUKAN di dalam admin/
+        $folder = dirname(__DIR__) . '/uploads/';
+        if (!is_dir($folder) && !@mkdir($folder, 0755, true)) {
+            return ['ok' => false, 'error' => 'Folder uploads tidak ada dan gagal dibuat. Buat folder "uploads" di folder BEM-KM-UMLA.'];
+        }
+        if (!is_writable($folder)) {
+            return ['ok' => false, 'error' => 'Folder uploads tidak bisa ditulis. Ubah izin folder uploads menjadi 755 (atau 775).'];
+        }
+
+        $nama = 'berita-' . bin2hex(random_bytes(8)) . '.' . $peta[$info[2]][1];
+        if (!move_uploaded_file($f['tmp_name'], $folder . $nama)) {
+            return ['ok' => false, 'error' => 'Gagal menyimpan file gambar ke server.'];
+        }
+
+        return [
+            'ok'      => true,
+            'nama'    => $nama,
+            'asli'    => (string) $f['name'],
+            'tipe'    => $peta[$info[2]][0],
+            'ukuran'  => (int) filesize($folder . $nama),
+            'dimensi' => json_encode(['width' => $info[0], 'height' => $info[1]]),
+        ];
+    }
+}
+
 if (!function_exists('buatSlug')) {
     function buatSlug($string)
     {
@@ -160,35 +211,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $gambarUntukPreview = $adaFileBaru ? null : $gambarDariGaleri; 
 
     if ($adaFileBaru) {
-        if ($_FILES['gambar']['error'] !== UPLOAD_ERR_OK) {
-            $errors[] = 'Terjadi kesalahan saat mengunggah gambar.';
-        } elseif ($_FILES['gambar']['size'] > MAKS_UKURAN_GAMBAR) {
-            $errors[] = 'Ukuran gambar melebihi batas maksimal 300 KB.';
+        $up = bem_upload_gambar_artikel($_FILES['gambar']);
+        if (!$up['ok']) {
+            $errors[] = $up['error'];
         } else {
-            $tipeDiizinkan = ['image/jpeg', 'image/png', 'image/webp'];
-            $tipeFile      = mime_content_type($_FILES['gambar']['tmp_name']);
-
-            if (!in_array($tipeFile, $tipeDiizinkan, true)) {
-                $errors[] = 'Format gambar harus JPG, PNG, atau WEBP.';
-            } else {
-                $ekstensi           = pathinfo($_FILES['gambar']['name'], PATHINFO_EXTENSION);
-                $namaFileGambarBaru = 'berita-' . uniqid() . '.' . strtolower($ekstensi);
-                $tujuanUpload       = __DIR__ . '/uploads/' . $namaFileGambarBaru;
-
-                if (!move_uploaded_file($_FILES['gambar']['tmp_name'], $tujuanUpload)) {
-                    $errors[] = 'Gagal menyimpan file gambar baru ke server.';
-                } else {
-                    $statusGambar     = 'upload_baru';
-                    $gambarFinal      = $namaFileGambarBaru;
-                    
-                    // Data untuk bem_media
-                    $namaAsliGambar   = $_FILES['gambar']['name'];
-                    $tipeFileGambar   = $tipeFile;
-                    $ukuranFileGambar = $_FILES['gambar']['size'];
-                    $ukuranGambar     = @getimagesize($tujuanUpload);
-                    $dimensiGambar    = $ukuranGambar ? json_encode(['width' => $ukuranGambar[0], 'height' => $ukuranGambar[1]]) : null;
-                }
-            }
+            $namaFileGambarBaru = $up['nama'];
+            $statusGambar       = 'upload_baru';
+            $gambarFinal        = $up['nama'];
+            $namaAsliGambar     = $up['asli'];
+            $tipeFileGambar     = $up['tipe'];
+            $ukuranFileGambar   = $up['ukuran'];
+            $dimensiGambar      = $up['dimensi'];
         }
     } else {
         // Jika tidak ada file upload baru, cek input gambar_existing (galeri)
@@ -283,7 +316,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Location: edit_artikel.php?id=' . $id_post . '&sukses=1');
             exit;
         } else {
-            $errors[] = 'Gagal menyimpan perubahan ke database.';
+            $errors[] = 'Gagal menyimpan perubahan ke database: ' . $stmt->error;
         }
     }
 }

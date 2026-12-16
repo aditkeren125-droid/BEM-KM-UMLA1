@@ -40,10 +40,16 @@ $perHalaman = 6;
 $halaman    = isset($_GET['page']) && is_numeric($_GET['page']) && $_GET['page'] > 0 ? (int) $_GET['page'] : 1;
 $offset     = ($halaman - 1) * $perHalaman;
 
+// Halaman induk "Artikel & Opini" (slug = artikel) menampilkan SEMUA artikel terbit
+// dari semua kategori; kategori lain hanya menampilkan artikelnya sendiri.
+$semuaArtikel = ($kategori['slug'] === 'artikel');
+$joinKategori = $semuaArtikel ? '' : "JOIN bem_term_relation r ON p.id_post = r.id_post";
+$whereKategori = $semuaArtikel ? "p.status = 'published'" : "r.id_term = " . (int) $kategori['id_term'] . " AND p.status = 'published'";
+
 $sqlTotal = "SELECT COUNT(*) AS total
              FROM bem_post p
-             JOIN bem_term_relation r ON p.id_post = r.id_post
-             WHERE r.id_term = {$kategori['id_term']} AND p.status = 'published'";
+             $joinKategori
+             WHERE $whereKategori";
 $resultTotal  = $conn->query($sqlTotal);
 $totalPost    = $resultTotal ? (int) $resultTotal->fetch_assoc()['total'] : 0;
 $totalHalaman = (int) ceil($totalPost / $perHalaman);
@@ -52,11 +58,13 @@ $totalHalaman = (int) ceil($totalPost / $perHalaman);
 // DAFTAR ARTIKEL DALAM KATEGORI INI
 // ==========================================
 $sqlPost = "SELECT p.id_post, p.judul, p.slug, p.excerpt, p.gambar, p.views, p.published_at,
-                   u.username
+                   u.username,
+                   (SELECT t.nama_term FROM bem_term_relation r2 JOIN bem_term t ON r2.id_term = t.id_term
+                    WHERE r2.id_post = p.id_post AND t.tipe = 'kategori' LIMIT 1) AS nama_kategori
             FROM bem_post p
-            JOIN bem_term_relation r ON p.id_post = r.id_post
+            $joinKategori
             LEFT JOIN bem_user u ON p.id_user = u.id_user
-            WHERE r.id_term = {$kategori['id_term']} AND p.status = 'published'
+            WHERE $whereKategori
             ORDER BY p.published_at DESC
             LIMIT $perHalaman OFFSET $offset";
 $resultPost = $conn->query($sqlPost);
@@ -97,7 +105,7 @@ if (!function_exists('formatTanggalIndo')) {
                         <article class="post-card">
                             <a class="post-img" href="<?php echo $baseurl; ?>/detail_berita.php?slug=<?php echo urlencode($post['slug']); ?>">
                                 <img src="<?php echo $gambarArtikel; ?>" alt="<?php echo htmlspecialchars($post['judul']); ?>" loading="lazy" />
-                                <span class="badge-category"><?php echo htmlspecialchars($kategori['nama_term']); ?></span>
+                                <span class="badge-category"><?php echo htmlspecialchars($post['nama_kategori'] ?: $kategori['nama_term']); ?></span>
                             </a>
                             <div class="post-body">
                                 <h2 class="post-title"><a href="<?php echo $baseurl; ?>/detail_berita.php?slug=<?php echo urlencode($post['slug']); ?>"><?php echo htmlspecialchars($post['judul']); ?></a></h2>

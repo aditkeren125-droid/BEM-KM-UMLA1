@@ -15,44 +15,29 @@
 $parentIdUntukForm = isset($komentar['id_komentar']) ? (int) $komentar['id_komentar'] : ($parent_id_form ?? null);
 $idUnikForm         = $parentIdUntukForm ? 'balas-' . $parentIdUntukForm : 'utama';
 ?>
-<form method="POST" action="detail_berita.php?slug=<?php echo urlencode($slug); ?>#komentar">
+<form method="POST" class="form-komentar" action="<?php echo e($baseurl); ?>/detail_berita.php?slug=<?php echo urlencode($slug); ?>#komentar">
     <input type="hidden" name="aksi" value="komentar">
     <?php if ($parentIdUntukForm): ?>
         <input type="hidden" name="parent_id" value="<?php echo $parentIdUntukForm; ?>">
     <?php endif; ?>
 
     <?php if (!$id_user_login): ?>
-        <div class="row g-2 mb-2">
-            <div class="col-md-6">
-                <input type="text" name="nama" id="nama-<?php echo $idUnikForm; ?>"
-                       class="form-control form-control-sm" placeholder="Nama" required>
-            </div>
-            <div class="col-md-6">
-                <input type="email" name="email" id="email-<?php echo $idUnikForm; ?>"
-                       class="form-control form-control-sm" placeholder="Email" required>
-            </div>
+        <div class="field-row">
+            <input type="text" name="nama" id="nama-<?php echo $idUnikForm; ?>" placeholder="Nama" required>
+            <input type="email" name="email" id="email-<?php echo $idUnikForm; ?>" placeholder="Email" required>
         </div>
-        <div class="mb-2">
-            <input type="text" name="website" class="form-control form-control-sm" placeholder="Website (opsional)">
-        </div>
+        <input type="text" name="website" placeholder="Website (opsional)">
     <?php else: ?>
-        <p class="small text-muted mb-2">
-            Berkomentar sebagai <strong><?php echo htmlspecialchars($_SESSION['username'] ?? 'Anda'); ?></strong>
-        </p>
+        <p class="komentar-sebagai">Berkomentar sebagai <strong><?php echo e($_SESSION['username'] ?? 'Anda'); ?></strong></p>
     <?php endif; ?>
 
-    <div class="mb-2">
-        <textarea name="konten" id="konten-<?php echo $idUnikForm; ?>"
-                  class="form-control form-control-sm" rows="3"
-                  placeholder="<?php echo $parentIdUntukForm ? 'Tulis balasan Anda...' : 'Tulis komentar Anda...'; ?>" required></textarea>
+    <textarea name="konten" id="konten-<?php echo $idUnikForm; ?>" rows="4"
+              placeholder="<?php echo $parentIdUntukForm ? 'Tulis balasan Anda...' : 'Tulis komentar Anda...'; ?>" required></textarea>
+
+    <div class="field-aksi">
+        <button type="submit" class="btn btn-primary">Kirim</button>
+        <?php if ($parentIdUntukForm): ?>
+            <button type="button" class="chip-btn" onclick="toggleBalas(<?php echo $parentIdUntukForm; ?>)">Batal</button>
+        <?php endif; ?>
     </div>
-
-    <button type="submit" class="btn btn-sm btn-primary">
-        <i class="fas fa-paper-plane"></i> Kirim
-    </button>
-    <?php if ($parentIdUntukForm): ?>
-        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="toggleBalas(<?php echo $parentIdUntukForm; ?>)">
-            Batal
-        </button>
-    <?php endif; ?>
 </form>

@@ -44,6 +44,57 @@ $isPostRequest = $_SERVER['REQUEST_METHOD'] === 'POST';
 
 const MAKS_UKURAN_GAMBAR = 300 * 1024; // 300 KB
 
+// ==========================================
+// UPLOAD GAMBAR ARTIKEL (maks 300 KB, disimpan ke folder uploads/ di ROOT situs)
+// ==========================================
+if (!function_exists('bem_upload_gambar_artikel')) {
+    function bem_upload_gambar_artikel(array $f): array
+    {
+        $kode = (int) ($f['error'] ?? UPLOAD_ERR_NO_FILE);
+
+        if ($kode === UPLOAD_ERR_INI_SIZE || $kode === UPLOAD_ERR_FORM_SIZE || (int) ($f['size'] ?? 0) > MAKS_UKURAN_GAMBAR) {
+            return ['ok' => false, 'error' => 'Ukuran gambar melebihi batas maksimal 300 KB.'];
+        }
+        if ($kode !== UPLOAD_ERR_OK) {
+            return ['ok' => false, 'error' => 'Terjadi kesalahan saat mengunggah gambar (kode ' . $kode . ').'];
+        }
+
+        // Cek isi file yang sebenarnya (bukan hanya ekstensi)
+        $info = @getimagesize($f['tmp_name']);
+        $peta = [
+            IMAGETYPE_JPEG => ['image/jpeg', 'jpg'],
+            IMAGETYPE_PNG  => ['image/png',  'png'],
+            IMAGETYPE_WEBP => ['image/webp', 'webp'],
+        ];
+        if (!$info || !isset($peta[$info[2]])) {
+            return ['ok' => false, 'error' => 'Format gambar harus JPG, PNG, atau WEBP.'];
+        }
+
+        // Folder uploads ada di root situs (sejajar index.php), BUKAN di dalam admin/
+        $folder = dirname(__DIR__) . '/uploads/';
+        if (!is_dir($folder) && !@mkdir($folder, 0755, true)) {
+            return ['ok' => false, 'error' => 'Folder uploads tidak ada dan gagal dibuat. Buat folder "uploads" di folder BEM-KM-UMLA.'];
+        }
+        if (!is_writable($folder)) {
+            return ['ok' => false, 'error' => 'Folder uploads tidak bisa ditulis. Ubah izin folder uploads menjadi 755 (atau 775).'];
+        }
+
+        $nama = 'berita-' . bin2hex(random_bytes(8)) . '.' . $peta[$info[2]][1];
+        if (!move_uploaded_file($f['tmp_name'], $folder . $nama)) {
+            return ['ok' => false, 'error' => 'Gagal menyimpan file gambar ke server.'];
+        }
+
+        return [
+            'ok'      => true,
+            'nama'    => $nama,
+            'asli'    => (string) $f['name'],
+            'tipe'    => $peta[$info[2]][0],
+            'ukuran'  => (int) filesize($folder . $nama),
+            'dimensi' => json_encode(['width' => $info[0], 'height' => $info[1]]),
+        ];
+    }
+}
+
 // Helper bikin slug (dicek dulu supaya tidak bentrok kalau functions.php sudah punya)
 if (!function_exists('buatSlug')) {
     function buatSlug($string)
@@ -114,34 +165,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($adaFileBaru) {
 
-        if ($_FILES['gambar']['error'] !== UPLOAD_ERR_OK) {
-            $errors[] = 'Terjadi kesalahan saat mengunggah gambar.';
-        } elseif ($_FILES['gambar']['size'] > MAKS_UKURAN_GAMBAR) {
-            $errors[] = 'Ukuran gambar melebihi batas maksimal 300 KB.';
+        $up = bem_upload_gambar_artikel($_FILES['gambar']);
+        if (!$up['ok']) {
+            $errors[] = $up['error'];
         } else {
-            $tipeDiizinkan = ['image/jpeg', 'image/png', 'image/webp'];
-            $tipeFile      = mime_content_type($_FILES['gambar']['tmp_name']);
-
-            if (!in_array($tipeFile, $tipeDiizinkan, true)) {
-                $errors[] = 'Format gambar harus JPG, PNG, atau WEBP.';
-            } else {
-                $ekstensi       = pathinfo($_FILES['gambar']['name'], PATHINFO_EXTENSION);
-                $namaFileGambar = 'berita-' . uniqid() . '.' . strtolower($ekstensi);
-                $tujuanUpload   = __DIR__ . '/uploads/' . $namaFileGambar;
-
-                if (!move_uploaded_file($_FILES['gambar']['tmp_name'], $tujuanUpload)) {
-                    $errors[] = 'Gagal menyimpan file gambar ke server.';
-                    $namaFileGambar = null;
-                } else {
-                    // Data tambahan untuk dicatat ke bem_media (hanya untuk upload BARU)
-                    $gambarBaruDiupload = true;
-                    $namaAsliGambar   = $_FILES['gambar']['name'];
-                    $tipeFileGambar   = $tipeFile;
-                    $ukuranFileGambar = $_FILES['gambar']['size'];
-                    $ukuranGambar     = @getimagesize($tujuanUpload);
-                    $dimensiGambar    = $ukuranGambar ? json_encode(['width' => $ukuranGambar[0], 'height' => $ukuranGambar[1]]) : null;
-                }
-            }
+            $namaFileGambar     = $up['nama'];
+            $gambarBaruDiupload = true;
+            $namaAsliGambar     = $up['asli'];
+            $tipeFileGambar     = $up['tipe'];
+            $ukuranFileGambar   = $up['ukuran'];
+            $dimensiGambar      = $up['dimensi'];
         }
 
     } elseif ($gambarDariGaleri !== '') {
@@ -173,7 +206,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             "INSERT INTO bem_post (judul, slug, konten, excerpt, gambar, type_post, status, views, id_user, published_at)
              VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, ?)"
         );
-        $stmt->bind_param(
+        if (!$stmt) {
+            $errors[] = 'Query simpan gagal disiapkan: ' . $conn->error . ' (cek struktur tabel bem_post di phpMyAdmin).';
+        }
+        if ($stmt) $stmt->bind_param(
             'sssssssis',
             $judul,
             $slug,
@@ -186,7 +222,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $publishedAt
         );
 
-        if ($stmt->execute()) {
+        if ($stmt && $stmt->execute()) {
             $id_post = $conn->insert_id;
 
             // Catat gambar ke bem_media HANYA kalau ini upload file baru.
@@ -229,7 +265,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Location: tulis_berita.php?sukses=1');
             exit;
         } else {
-            $errors[] = 'Gagal menyimpan berita ke database.';
+            if ($stmt) { $errors[] = 'Gagal menyimpan berita ke database: ' . $stmt->error; }
         }
     }
 }
@@ -595,7 +631,7 @@ include 'header.php'; // <<< DIPINDAH KE SINI: paling bawah, tepat sebelum HTML 
         </div>
 
         <!-- KANAN: SIDEBAR PUBLIK (4 Kolom) -->
-        <?php include 'sidebar.php'; ?>
+        <?php include '../sidebar.php'; ?>
 
     </div> <!-- Akhir Baris Utama -->
 

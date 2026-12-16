@@ -7,43 +7,15 @@ include 'header.php';
 // ARTIKEL TERBARU: 3 berita published terbaru
 // ==========================================
 $posts = db_all(
-    "SELECT p.id_post, p.judul, p.slug, p.excerpt, p.gambar, p.published_at, u.username
+    "SELECT p.id_post, p.judul, p.slug, p.excerpt, p.gambar, p.published_at, u.username,
+            (SELECT t.nama_term FROM bem_term_relation r JOIN bem_term t ON r.id_term = t.id_term
+             WHERE r.id_post = p.id_post AND t.tipe = 'kategori' LIMIT 1) AS nama_kategori
      FROM bem_post p
      LEFT JOIN bem_user u ON p.id_user = u.id_user
      WHERE p.status = 'published'
      ORDER BY p.published_at DESC
      LIMIT 3"
 );
-
-// Konten awal bila database belum berisi artikel
-if (!$posts) {
-    $posts = [
-        [
-            'judul'        => 'Membangun Kampus yang Inklusif dan Berdaya',
-            'slug'         => '#',
-            'excerpt'      => 'BEM-KM-UMLA hadir sebagai rumah kolaborasi untuk mengawal aspirasi dan menghadirkan perubahan yang berdampak.',
-            'published_at' => date('Y-m-d'),
-            'username'     => 'BEM-KM-UMLA',
-            'gambar'       => '',
-        ],
-        [
-            'judul'        => 'Ruang Belajar, Ruang Bergerak, Ruang Bertumbuh',
-            'slug'         => '#',
-            'excerpt'      => 'Program kerja mahasiswa dirancang terbuka, kolaboratif, dan dekat dengan kebutuhan civitas akademika.',
-            'published_at' => date('Y-m-d'),
-            'username'     => 'BEM-KM-UMLA',
-            'gambar'       => '',
-        ],
-        [
-            'judul'        => 'Kabar Pergerakan Mahasiswa UMLA',
-            'slug'         => '#',
-            'excerpt'      => 'Ikuti agenda, opini, dan cerita dari gerakan mahasiswa Universitas Muhammadiyah Lamongan.',
-            'published_at' => date('Y-m-d'),
-            'username'     => 'BEM-KM-UMLA',
-            'gambar'       => '',
-        ],
-    ];
-}
 
 // ==========================================
 // AGENDA: 3 agenda terdekat (atau 3 terbaru bila belum ada yang mendatang)
@@ -166,7 +138,7 @@ KABINET SATU ARAH
 BERITA UTAMA (artikel terbaru, tepat di bawah Kabinet Satu Arah)
 ========================================== -->
 <?php
-$utama = (!empty($posts[0]) && $posts[0]['slug'] !== '#') ? $posts[0] : null;
+$utama = !empty($posts[0]) ? $posts[0] : null;
 if ($utama):
     $utama_url = $baseurl . '/detail_berita.php?slug=' . urlencode($utama['slug']);
 ?>
@@ -315,22 +287,19 @@ KABAR TERBARU
             <a class="text-action" href="<?php echo e($baseurl); ?>/kategori.php?slug=artikel">Semua artikel</a>
         </div>
 
+        <?php if ($posts): ?>
         <div class="news-grid">
             <?php foreach ($posts as $i => $post): ?>
-                <?php
-                // Tautan artikel; slug '#' dipakai untuk konten awal
-                $post_url = $post['slug'] === '#'
-                    ? '#'
-                    : $baseurl . '/detail_berita.php?slug=' . urlencode($post['slug']);
-
-                $news_class = $i === 0 ? 'news-red'  : ($i === 1 ? 'news-yellow' : 'news-blue');
-                $news_label = $i === 0 ? 'KABAR'     : ($i === 1 ? 'OPINI'       : 'AKSI');
-                ?>
+                <?php $post_url = $baseurl . '/detail_berita.php?slug=' . urlencode($post['slug']); ?>
                 <article class="news-card <?php echo $i === 0 ? 'featured' : ''; ?>">
-                    <div class="news-image <?php echo $news_class; ?>">
-                        <span><?php echo $news_label; ?></span>
-                        <b>UMLA</b>
-                    </div>
+                    <a class="news-photo" href="<?php echo e($post_url); ?>">
+                        <img src="<?php echo e(!empty($post['gambar']) ? $baseurl . '/uploads/' . $post['gambar'] : $baseurl . '/logo.png'); ?>"
+                             alt="<?php echo e($post['judul']); ?>" loading="lazy"
+                             class="<?php echo empty($post['gambar']) ? 'is-placeholder' : ''; ?>">
+                        <?php if (!empty($post['nama_kategori'])): ?>
+                            <span class="news-badge"><?php echo e($post['nama_kategori']); ?></span>
+                        <?php endif; ?>
+                    </a>
                     <div class="news-content">
                         <div class="news-meta">
                             <?php echo e(format_tanggal_id($post['published_at'])); ?> · <?php echo e($post['username'] ?: 'BEM-KM-UMLA'); ?>
@@ -342,6 +311,9 @@ KABAR TERBARU
                 </article>
             <?php endforeach; ?>
         </div>
+        <?php else: ?>
+            <p class="empty-note">Belum ada artikel yang diterbitkan.</p>
+        <?php endif; ?>
     </div>
 </section>
 

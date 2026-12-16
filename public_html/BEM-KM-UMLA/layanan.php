@@ -118,7 +118,7 @@ $emailL = setting('email_kontak', 'bemkm@umla.ac.id');
     <div class="container service-grid">
         <div class="service-card service-main">
             <span class="service-kicker">ADVOKASI</span>
-            <h3>Lapor Aspirasi</h3>
+            <h3>LAPOR PRESS</h3>
             <p>Formulir digital untuk laporan UKT, fasilitas kampus, akademik, kemahasiswaan, dan isu lain yang perlu dikawal.</p>
             <a class="btn btn-dark" href="#form-aspirasi">Isi formulir</a>
         </div>

@@ -238,7 +238,7 @@ if (!function_exists('upload_gambar')) {
             return ['ok' => false, 'file' => '', 'error' => 'Upload gambar gagal (kode ' . (int) $f['error'] . ').'];
         }
         if ($f['size'] > $maks) {
-            return ['ok' => false, 'file' => '', 'error' => 'Ukuran gambar maksimal ' . round($maks / 1048576) . ' MB.'];
+            return ['ok' => false, 'file' => '', 'error' => 'Ukuran gambar maksimal ' . ($maks >= 1048576 ? round($maks / 1048576) . ' MB' : round($maks / 1024) . ' KB') . '.'];
         }
         if (!is_uploaded_file($f['tmp_name'])) {
             return ['ok' => false, 'file' => '', 'error' => 'File upload tidak valid.'];

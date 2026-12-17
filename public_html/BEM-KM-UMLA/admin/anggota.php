@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors[] = 'Periode harus berformat 2026/2027.';
         }
 
-        $up = upload_gambar('foto', 'anggota');
+        $up = upload_gambar('foto', 'anggota', 300 * 1024);
         if (!$up['ok']) {
             $errors[] = $up['error'];
         }
@@ -204,7 +204,7 @@ include 'header.php';
                     </div>
                     <div class="mb-2"><label class="form-label small">Instagram</label>
                         <input type="text" name="instagram" class="form-control form-control-sm" placeholder="username tanpa @" maxlength="80" value="<?php echo e($form['instagram']); ?>"></div>
-                    <div class="mb-2"><label class="form-label small">Foto (JPG/PNG/WEBP, maks 2 MB)</label>
+                    <div class="mb-2"><label class="form-label small">Foto (JPG/PNG/WEBP, maks 300 KB)</label>
                         <input type="file" name="foto" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm">
                         <?php if ($edit && $edit['foto']): ?><img src="<?php echo e(url_upload($edit['foto'])); ?>" alt="" class="img-thumbnail mt-2" style="max-height:70px;"><?php endif; ?>
                     </div>

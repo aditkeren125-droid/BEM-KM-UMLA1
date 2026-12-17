@@ -28,5 +28,21 @@
     }
   }
 </script>
+<script>
+  // Batas 300 KB untuk SEMUA input unggah gambar di admin (pengecekan di browser;
+  // server tetap memeriksa ulang). Input yang sudah punya pengecekan sendiri dilewati.
+  document.addEventListener('change', function (ev) {
+    const el = ev.target;
+    if (!el || el.type !== 'file' || el.id === 'inputGambar' || el.hasAttribute('onchange')) return;
+    const MAKS = 300 * 1024;
+    for (const f of el.files) {
+      if (f.size > MAKS) {
+        alert('Ukuran file ' + (f.size / 1024).toFixed(1) + ' KB. Batas maksimal adalah 300 KB!');
+        el.value = '';
+        return;
+      }
+    }
+  });
+</script>
 </body>
 </html>

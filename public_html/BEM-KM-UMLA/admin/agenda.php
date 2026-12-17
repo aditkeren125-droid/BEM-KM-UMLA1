@@ -71,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors[] = 'Waktu maksimal 60 karakter dan lokasi maksimal 200 karakter.';
         }
 
-        $up = upload_gambar('poster', 'agenda');
+        $up = upload_gambar('poster', 'agenda', 300 * 1024);
         if (!$up['ok']) {
             $errors[] = $up['error'];
         }
@@ -100,7 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($up['file'] !== '') {
                         hapus_upload($up['file']);
                     }
-                    $errors[] = 'Agenda gagal diperbarui. Periksa skema database dan coba lagi.';
+                    $errors[] = 'Agenda gagal diperbarui: ' . ($stmt ? $stmt->error : $conn->error) . ' (jalankan database/migrations/2026_12_17_agenda_lengkap.sql di phpMyAdmin).';
                 }
             } else {
                 $poster = $up['file'] !== '' ? $up['file'] : null;
@@ -117,7 +117,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($up['file'] !== '') {
                         hapus_upload($up['file']);
                     }
-                    $errors[] = 'Agenda gagal disimpan. Periksa skema database dan coba lagi.';
+                    $errors[] = 'Agenda gagal disimpan: ' . ($stmt ? $stmt->error : $conn->error) . ' (jalankan database/migrations/2026_12_17_agenda_lengkap.sql di phpMyAdmin).';
                 }
             }
             if (!$errors) {
@@ -284,8 +284,9 @@ include 'header.php';
                         <textarea name="tujuan" rows="3" class="form-control form-control-sm"><?php echo e($form['tujuan']); ?></textarea>
                     </div>
                     <div class="mb-2">
-                        <label class="form-label small">Poster (JPG/PNG/WEBP, maks 2 MB)</label>
-                        <input type="file" name="poster" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm">
+                        <label class="form-label small">Poster (JPG/PNG/WEBP, maks 300 KB)</label>
+                        <input type="file" name="poster" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm"
+                               onchange="if(this.files[0] && this.files[0].size > 307200){ alert('Ukuran file ' + (this.files[0].size/1024).toFixed(1) + ' KB. Batas maksimal 300 KB!'); this.value=''; }">
                         <?php if ($edit && $edit['poster']): ?>
                             <img src="<?php echo e(url_upload($edit['poster'])); ?>" alt="" class="img-thumbnail mt-2" style="max-height:80px;">
                         <?php endif; ?>

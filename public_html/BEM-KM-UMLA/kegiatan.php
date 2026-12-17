@@ -21,6 +21,9 @@ $monthLabel = $monthNames[(int) $monthDate->format('n')];
 $yearLabel = $monthDate->format('Y');
 $lastDay = $monthDate->format('Y-m-t');
 
+// Cek tabel agenda (db_all() tidak menampilkan error, jadi tabel yang belum ada terlihat seperti 'tidak ada agenda')
+$tabelAgendaAda = (bool) db_all("SHOW TABLES LIKE 'bem_agenda'");
+
 $categories = db_all("SELECT DISTINCT jenis FROM bem_agenda WHERE status = 'tayang' ORDER BY jenis ASC");
 $categoryInput = $_GET['kategori'] ?? '';
 $selectedCategory = is_string($categoryInput) ? trim($categoryInput) : '';
@@ -29,7 +32,7 @@ if (!in_array($selectedCategory, $categoryNames, true)) {
     $selectedCategory = '';
 }
 
-$sql = "SELECT id_agenda, judul, jenis, tanggal_mulai, tanggal_selesai, waktu, lokasi, deskripsi, tujuan, poster
+$sql = "SELECT id_agenda, judul, jenis, tanggal_mulai, tanggal_selesai, waktu, lokasi, deskripsi, poster
         FROM bem_agenda
         WHERE status = 'tayang' AND tanggal_mulai < ?
           AND COALESCE(tanggal_selesai, tanggal_mulai) >= ?";
@@ -73,6 +76,10 @@ include 'header.php';
             <h1>Ruang untuk <em>bergerak.</em></h1>
             <p>Pilih tanggal untuk melihat agenda kegiatan BEM-KM-UMLA.</p>
         </div>
+
+        <?php if (!$tabelAgendaAda): ?>
+            <div class="calendar-noscript"><p>Kalender belum siap: tabel <b>bem_agenda</b> belum ada di database. Jalankan file <b>database/migrations/2026_12_17_agenda_lengkap.sql</b> di phpMyAdmin.</p></div>
+        <?php endif; ?>
 
         <div class="calendar-layout">
             <section class="calendar-board" aria-label="Kalender bulanan">

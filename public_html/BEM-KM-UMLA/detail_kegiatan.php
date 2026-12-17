@@ -42,7 +42,12 @@ include 'header.php';
         <?php if ($agenda): ?>
             <a class="text-action event-back" href="<?php echo e($baseurl); ?>/kegiatan.php">Kembali ke kalender kegiatan</a>
             <?php if ($agenda['poster']): ?>
-                <img class="event-poster" src="<?php echo e(url_upload($agenda['poster'])); ?>" alt="Poster <?php echo e($agenda['judul']); ?>">
+                <figure class="event-poster-box">
+                    <a href="<?php echo e(url_upload($agenda['poster'])); ?>" target="_blank" rel="noopener" title="Klik untuk melihat ukuran penuh">
+                        <img class="event-poster" src="<?php echo e(url_upload($agenda['poster'])); ?>" alt="Poster <?php echo e($agenda['judul']); ?>">
+                    </a>
+                    <figcaption>Klik poster untuk melihat ukuran penuh</figcaption>
+                </figure>
             <?php endif; ?>
             <div class="event-detail-grid">
                 <article class="event-description">

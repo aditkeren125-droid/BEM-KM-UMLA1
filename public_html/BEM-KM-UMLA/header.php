@@ -80,7 +80,7 @@ $periodeAktif = setting('periode_aktif', '2026/2027');
                 <a class="<?php echo $active_page === 'kegiatan' ? 'active' : ''; ?>" href="<?php echo e($baseurl); ?>/kegiatan.php">Kegiatan</a>
                 <a class="<?php echo $active_page === 'layanan' ? 'active' : ''; ?>" href="<?php echo e($baseurl); ?>/layanan.php">Layanan Mahasiswa</a>
                 <a class="<?php echo $active_page === 'artikel' ? 'active' : ''; ?>" href="<?php echo e($baseurl); ?>/kategori.php?slug=artikel">Artikel &amp; Opini</a>
-                <a class="nav-cta" href="<?php echo e($baseurl); ?>/layanan.php#aspirasi">LaporPres</a>
+                <a class="nav-cta <?php echo $active_page === 'laporpres' ? 'active' : ''; ?>" href="<?php echo e($baseurl); ?>/laporpres.php">LaporPres</a>
             </nav>
         </div>
     </header>

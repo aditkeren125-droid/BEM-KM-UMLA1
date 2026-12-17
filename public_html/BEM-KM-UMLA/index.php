@@ -215,7 +215,7 @@ LAYANAN MAHASISWA
         </div>
 
         <div class="service-grid">
-            <a class="service-card service-main" href="<?php echo e($baseurl); ?>/layanan.php#aspirasi">
+            <a class="service-card service-main" href="<?php echo e($baseurl); ?>/laporpres.php">
                 <span class="service-kicker">ADVOKASI</span>
                 <h3>Lapor Aspirasi</h3>
                 <p>Sampaikan persoalan dan aspirasi akademik maupun kemahasiswaan secara aman dan terarah.</p>

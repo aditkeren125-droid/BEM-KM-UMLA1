@@ -26,7 +26,7 @@
 
             <div>
                 <h4>Layanan</h4>
-                <a href="<?php echo e($baseurl); ?>/layanan.php#aspirasi">Lapor Aspirasi</a>
+                <a href="<?php echo e($baseurl); ?>/laporpres.php">LaporPres</a>
                 <a href="<?php echo e($baseurl); ?>/aspirasi_cek.php">Cek Status Aspirasi</a>
                 <a href="<?php echo e($baseurl); ?>/layanan.php#volunteer">Volunteer</a>
                 <a href="<?php echo e($baseurl); ?>/layanan.php#kolaborasi">Kolaborasi</a>

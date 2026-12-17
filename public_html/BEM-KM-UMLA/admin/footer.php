@@ -1,8 +1,8 @@
 </div>
 <!-- FOOTER -->
 <div class="footer-bar" id="footerBar">
-  <span>© 2025 BEM-KM-UMLA Parts Admin. All rights reserved.</span>
-  <span class="ms-auto">v2.1.0 • Server Time: 14:30 WIB</span>
+  <span>© <?php echo date('Y'); ?> <b>BEM-KM-UMLA</b> · Kabinet Satu Arah 2026/2027</span>
+  <span class="ms-auto">Panel Admin</span>
 </div>
 <!-- end appcontainer -->
 </div>

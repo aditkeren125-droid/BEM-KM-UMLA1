@@ -1,80 +1,68 @@
-.btn:not(.btn-link):not(.btn-close) {
-    border-color: transparent !important;
-    background-color: transparent !important;
-    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+/* Tombol & interaksi panel admin: palet emas-plum */
+.btn {
+    border-radius: 9px;
+    font-weight: 600;
+    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
-.btn.btn-primary,
-.btn.btn-outline-primary {
-    color: #2a1135 !important;
+/* Tombol utama: emas solid */
+.btn-primary, .btn-warning {
+    --bs-btn-color: #2a1135; --bs-btn-bg: #f4cf5c; --bs-btn-border-color: #e2b43a;
+    --bs-btn-hover-color: #f4cf5c; --bs-btn-hover-bg: #2a1135; --bs-btn-hover-border-color: #2a1135;
+    --bs-btn-active-color: #f4cf5c; --bs-btn-active-bg: #2a1135; --bs-btn-active-border-color: #2a1135;
+    --bs-btn-focus-shadow-rgb: 226, 180, 58;
+    --bs-btn-disabled-color: #6d5a1a; --bs-btn-disabled-bg: #f1e2a6; --bs-btn-disabled-border-color: #e8d48a;
+}
+.btn-dark {
+    --bs-btn-color: #f4cf5c; --bs-btn-bg: #2a1135; --bs-btn-border-color: #2a1135;
+    --bs-btn-hover-color: #2a1135; --bs-btn-hover-bg: #f4cf5c; --bs-btn-hover-border-color: #e2b43a;
+    --bs-btn-active-color: #2a1135; --bs-btn-active-bg: #f4cf5c; --bs-btn-active-border-color: #e2b43a;
+}
+.btn-success {
+    --bs-btn-color: #fff; --bs-btn-bg: #2f7d32; --bs-btn-border-color: #2f7d32;
+    --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #236326; --bs-btn-hover-border-color: #236326;
+    --bs-btn-active-bg: #236326; --bs-btn-active-border-color: #236326;
+}
+.btn-danger {
+    --bs-btn-color: #fff; --bs-btn-bg: #b3261e; --bs-btn-border-color: #b3261e;
+    --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #8f1d17; --bs-btn-hover-border-color: #8f1d17;
+    --bs-btn-active-bg: #8f1d17; --bs-btn-active-border-color: #8f1d17;
+}
+.btn-info {
+    --bs-btn-color: #fff; --bs-btn-bg: #00796b; --bs-btn-border-color: #00796b;
+    --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #00574d; --bs-btn-hover-border-color: #00574d;
+}
+.btn-secondary, .btn-light {
+    --bs-btn-color: #2a1135; --bs-btn-bg: #f3ead0; --bs-btn-border-color: #e6dbb8;
+    --bs-btn-hover-color: #f4cf5c; --bs-btn-hover-bg: #2a1135; --bs-btn-hover-border-color: #2a1135;
+    --bs-btn-active-color: #f4cf5c; --bs-btn-active-bg: #2a1135;
 }
 
-.btn.btn-success,
-.btn.btn-outline-success {
-    color: #1f6b25 !important;
+/* Tombol outline: garis tipis, isi muncul saat disorot */
+.btn-outline-primary, .btn-outline-warning, .btn-outline-secondary, .btn-outline-dark, .btn-outline-light {
+    --bs-btn-color: #2a1135; --bs-btn-border-color: #cdbb80; --bs-btn-bg: transparent;
+    --bs-btn-hover-color: #f4cf5c; --bs-btn-hover-bg: #2a1135; --bs-btn-hover-border-color: #2a1135;
+    --bs-btn-active-color: #f4cf5c; --bs-btn-active-bg: #2a1135; --bs-btn-active-border-color: #2a1135;
 }
+.btn-outline-success {
+    --bs-btn-color: #2f7d32; --bs-btn-border-color: #2f7d32;
+    --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #2f7d32; --bs-btn-hover-border-color: #2f7d32;
+}
+.btn-outline-danger {
+    --bs-btn-color: #b3261e; --bs-btn-border-color: #b3261e;
+    --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #b3261e; --bs-btn-hover-border-color: #b3261e;
+}
+.btn-outline-info {
+    --bs-btn-color: #00796b; --bs-btn-border-color: #00796b;
+    --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #00796b; --bs-btn-hover-border-color: #00796b;
+}
+.btn-link { color: #7f5a05; font-weight: 600; }
+.btn-link:hover { color: #2a1135; }
 
-.btn.btn-danger,
-.btn.btn-outline-danger {
-    color: #a32818 !important;
-}
+.btn:not(.btn-link):not(.btn-close):hover { transform: translateY(-1px); }
+.btn:not(.btn-link):not(.btn-close):active { transform: translateY(0); }
+.btn:focus-visible { outline: 2px solid #2a1135; outline-offset: 2px; }
 
-.btn.btn-warning,
-.btn.btn-outline-warning {
-    color: #7f5a05 !important;
-}
-
-.btn.btn-info,
-.btn.btn-outline-info {
-    color: #00695c !important;
-}
-
-.btn.btn-secondary,
-.btn.btn-outline-secondary,
-.btn.btn-dark,
-.btn.btn-outline-dark,
-.btn.btn-light,
-.btn.btn-outline-light {
-    color: #2a1135 !important;
-}
-
-.btn:not(.btn-link):not(.btn-close):hover,
-.btn:not(.btn-link):not(.btn-close):focus-visible,
-.btn:not(.btn-link):not(.btn-close):active {
-    border-color: #2a1135 !important;
-    background-color: #2a1135 !important;
-    color: #f4cf5c !important;
-}
-
-.btn:not(.btn-link):not(.btn-close):hover {
-    transform: translateY(-1px);
-}
-
-.btn:not(.btn-link):not(.btn-close):active {
-    transform: translateY(0);
-}
-
-.btn:not(.btn-link):not(.btn-close):focus-visible {
-    outline: 2px solid #2a1135;
-    outline-offset: 3px;
-}
-
-.sidebar .nav-link {
-    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
-}
-
-.sidebar .nav-link:hover,
-.sidebar .nav-link.active {
-    border-left-color: #f4cf5c;
-    background: #2a1135;
-    color: #f4cf5c;
-}
-
-.sidebar .collapse-btn {
-    transition: color 180ms ease, transform 180ms ease;
-}
-
-a,
-button {
-    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
-}
+.sidebar .nav-link { transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease; }
+.sidebar .collapse-btn { transition: color 160ms ease; }
+a { transition: color 160ms ease; }

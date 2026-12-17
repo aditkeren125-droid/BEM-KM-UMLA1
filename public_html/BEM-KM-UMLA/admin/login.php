@@ -100,7 +100,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   <title>BEM-KM-UMLA Admin - Dashboard</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #0D6EFD; 
@@ -160,7 +160,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
     
   </style>
-  <link rel="stylesheet" href="<?php echo $baseurl; ?>/admin/interactions.css?v=1"/>
+  <link rel="stylesheet" href="<?php echo $baseurl; ?>/admin/style.css?v=<?php echo time(); ?>"/>
+  <link rel="stylesheet" href="<?php echo $baseurl; ?>/admin/interactions.css?v=2"/>
 </head>
 <body>
 
@@ -168,8 +169,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <div class="login-container">
         <div class="login-card">
             <div class="text-center mb-4">
-            <h4 class="fw-bold">⚡ BEM-KM-UMLA </h4>
-            <p class="text-muted small">Sign in to your dashboard</p>
+            <div class="login-logo"><img src="<?php echo $baseurl; ?>/logo.png" alt="Logo BEM-KM-UMLA"></div>
+            <h4 class="fw-bold">BEM-KM-UMLA</h4>
+            <p class="text-muted small">Masuk ke panel admin</p>
             </div>
             
             <?php if(!empty($error)): ?>
@@ -191,20 +193,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <div class="form-check">
                     <input class="form-check-input" type="checkbox" checked>
-                    <label class="form-check-label small">Remember me</label>
+                    <label class="form-check-label small">Ingat saya</label>
                 </div>
-                <a href="#" class="small">Forgot password?</a>
+                <a href="#" class="small">Lupa password?</a>
             </div>
-            <button type="submit" class="btn btn-primary w-100">Sign In</button>
+            <button type="submit" class="btn btn-primary w-100">Masuk</button>
             belum punya akun?
-            <a href="register.php" class="btn btn-outline-secondary w-100 mt-2">Create Account</a>
+            <a href="register.php" class="btn btn-outline-secondary w-100 mt-2">Buat Akun</a>
             </form>
         </div>
     </div>
 
     <!-- FOOTER -->
     <div class="footer-bar">
-        <span>© 2025 Bulban Parts Admin. All rights reserved.</span>
+        <span>© 2026 BEM-KM-UMLA Admin. All rights reserved.</span>
         <span class="ms-auto">v2.1.0 • Server Time: 14:30 WIB</span>
     </div>
 

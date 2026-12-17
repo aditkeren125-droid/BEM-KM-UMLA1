@@ -96,7 +96,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   <title>BEM-KM-UMLA - Daftar Akun</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #0D6EFD;
@@ -160,7 +160,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       background: #eef5ff;
     }
   </style>
-  <link rel="stylesheet" href="<?php echo $baseurl; ?>/admin/interactions.css?v=1"/>
+  <link rel="stylesheet" href="<?php echo $baseurl; ?>/admin/style.css?v=<?php echo time(); ?>"/>
+  <link rel="stylesheet" href="<?php echo $baseurl; ?>/admin/interactions.css?v=2"/>
 </head>
 <body>
 
@@ -168,7 +169,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <div class="login-container">
         <div class="login-card">
             <div class="text-center mb-4">
-                <h4 class="fw-bold">⚡ BEM-KM-UMLA</h4>
+                <div class="login-logo"><img src="<?php echo $baseurl; ?>/logo.png" alt="Logo BEM-KM-UMLA"></div>
+                <h4 class="fw-bold">BEM-KM-UMLA</h4>
                 <p class="text-muted small">Daftar akun untuk mulai berkontribusi</p>
             </div>
 

@@ -30,9 +30,12 @@ function isActive($page) {
 
 <!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
-  <div class="logo sticky-top bg-dark">
-    <span>⚡ BEM-KM-UMLA </span>
-    <button class="collapse-btn" onclick="toggleSidebar()" title="Toggle Sidebar">
+  <div class="logo sticky-top">
+    <a class="brand" href="<?php echo $baseurl; ?>/admin/dashboard.php" onclick="if (document.getElementById('sidebar').classList.contains('collapsed')) { toggleSidebar(); return false; }">
+      <span class="brand-mark"><img src="<?php echo $baseurl; ?>/logo.png" alt="Logo"></span>
+      <span class="brand-text"><b>BEM-KM-UMLA</b><small>Panel Admin</small></span>
+    </a>
+    <button class="collapse-btn" onclick="toggleSidebar()" title="Ciutkan / buka sidebar">
       <span id="sidebarToggleLabel">Ciutkan</span>
     </button>
   </div>

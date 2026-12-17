@@ -52,6 +52,8 @@ Jika shared hosting tidak mendukung environment variable, ubah nilai default di 
 
 Agenda kegiatan disimpan pada tabel `bem_agenda` dan dikelola melalui menu Admin > Agenda Kegiatan. Untuk database lama yang sudah memiliki tabel tersebut, jalankan `database/migrations/2026_12_09_agenda_tujuan.sql` satu kali untuk menambahkan kolom tujuan. Struktur kabinet dan FAQ tetap mengikuti tabel CMS yang tersedia.
 
+Untuk melengkapi data Kabinet Satu Arah periode 2026/2027, jalankan `database/migrations/2026_12_17_kabinet_satu_arah_anggota.sql` pada database yang sudah memiliki tabel `bem_anggota`. Skrip hanya memperbarui/menambahkan data anggota (tanpa mengubah skema), mempertahankan foto dan Instagram yang sudah tersimpan, serta dapat dijalankan ulang. Daftar yang diberikan berisi 60 anggota dalam 11 kelompok.
+
 ## Validasi
 
 Jalankan lint PHP dan uji koneksi MySQL pada server. Sebelum produksi, uji login Admin, CRUD agenda, unggah poster, filter kalender, dan tautan detail kegiatan.
